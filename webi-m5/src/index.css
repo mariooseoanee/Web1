@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-watch: "Spectral", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   /* Galería Mineral (Modo claro) */
@@ -28,7 +28,7 @@
   --color-accent-dark-hover: #d8dcd9;
 
   /* Escala tipográfica disciplinada */
-  --text-heading: clamp(1.875rem, 3vw, 2.625rem);
+  --text-heading: clamp(2rem, 3.3vw, 3rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -116,6 +116,12 @@
     min-height: 100svh;
     font-size: var(--text-body);
     line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-variant-numeric: lining-nums;
   }
 
   :focus-visible {

@@ -20,7 +20,7 @@ export function CollectionShowcase({
     >
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 md:flex-row md:items-end dark:border-obsidian-hairline">
-          <h2 className="max-w-[18ch] font-serif text-[var(--text-heading)] leading-[1.05] font-medium tracking-[-0.025em]">
+          <h2 className="max-w-[18ch] font-sans text-heading leading-[1.1] font-medium tracking-[-0.025em]">
             Presentaciones de 2026
           </h2>
           <p className="max-w-[42ch] text-[0.875rem] text-muted dark:text-obsidian-muted">
@@ -43,7 +43,7 @@ export function CollectionShowcase({
 
           <div className="flex flex-col gap-6 lg:col-span-6">
             <div className="flex flex-col gap-2">
-              <h3 className="font-serif text-[var(--text-heading)] leading-[1.08] font-medium tracking-[-0.02em] text-ink dark:text-obsidian-ink">
+              <h3 className="font-watch text-heading leading-[1.1] font-medium tracking-[-0.015em] text-ink lining-nums dark:text-obsidian-ink">
                 {activePiece.name}
               </h3>
               <p className="text-[0.875rem] text-muted tabular-nums dark:text-obsidian-muted">
@@ -103,7 +103,7 @@ export function CollectionShowcase({
                 </div>
 
                 <div className="flex flex-col gap-1 border-t border-hairline pt-4 dark:border-obsidian-hairline">
-                  <span className="text-[1rem] font-medium text-ink dark:text-obsidian-ink">
+                  <span className="font-watch text-[1rem] font-medium text-ink lining-nums dark:text-obsidian-ink">
                     {piece.name}
                   </span>
                   <span className="text-[0.875rem] text-muted tabular-nums dark:text-obsidian-muted">

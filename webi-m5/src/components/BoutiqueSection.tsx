@@ -33,7 +33,7 @@ export function BoutiqueSection({
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <h2 className="max-w-[18ch] font-serif text-[var(--text-heading)] leading-[1.05] font-medium tracking-[-0.025em]">
+            <h2 className="max-w-[18ch] font-sans text-heading leading-[1.1] font-medium tracking-[-0.025em]">
               Concierte una visita privada
             </h2>
             <p className="max-w-[48ch] text-[1rem] leading-relaxed text-muted dark:text-obsidian-muted">
@@ -65,7 +65,7 @@ export function BoutiqueSection({
             <div className="border border-hairline bg-surface-elevated p-6 sm:p-8 md:p-10 dark:border-obsidian-hairline dark:bg-obsidian-elevated">
               {submitted ? (
                 <div className="flex flex-col items-start gap-4">
-                  <h3 className="font-serif text-[var(--text-heading)] leading-tight font-medium text-ink dark:text-obsidian-ink">
+                  <h3 className="font-sans text-heading leading-[1.1] font-medium tracking-[-0.025em] text-ink dark:text-obsidian-ink">
                     Solicitud registrada
                   </h3>
                   <p className="max-w-[50ch] text-[1rem] leading-relaxed text-muted dark:text-obsidian-muted">

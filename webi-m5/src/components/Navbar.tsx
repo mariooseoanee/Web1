@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 
 const NAV_LINKS = [
-  { label: 'Novedades', href: '#inicio' },
   { label: 'Colección', href: '#coleccion' },
   { label: 'Calibres', href: '#calibres' },
   { label: 'Manufactura', href: '#manufactura' },
@@ -85,9 +84,16 @@ export function Navbar() {
         <div className="flex justify-center">
           <a
             href="#inicio"
-            className="whitespace-nowrap font-serif text-[1.2rem] font-medium tracking-[0.03em] transition-[opacity] duration-200 hover:opacity-80 md:text-[1.45rem]"
+            aria-label="Audemars Piguet, volver al inicio"
+            className="inline-flex items-center transition-[opacity] duration-200 hover:opacity-80"
           >
-            Audemars Piguet
+            <img
+              src="/images/Audemars_Piguet_logo-700x193.webp"
+              alt="Audemars Piguet"
+              className={`h-7 w-auto object-contain transition-[filter] duration-200 md:h-9 ${
+                isOverDarkHero ? 'brightness-0 invert' : 'brightness-0 dark:invert'
+              }`}
+            />
           </a>
         </div>
 

@@ -11,7 +11,7 @@ export function CalibreSection() {
       className="bg-atelier py-20 text-obsidian-ink md:py-28 dark:bg-obsidian-surface"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <h2 className="max-w-[20ch] font-serif text-[var(--text-heading)] leading-[1.05] font-medium tracking-[-0.025em] text-white">
+        <h2 className="max-w-[20ch] font-sans text-heading leading-[1.1] font-medium tracking-[-0.025em] text-white">
           Precisión visible en cada puente
         </h2>
 

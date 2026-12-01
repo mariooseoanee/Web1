@@ -7,7 +7,7 @@ export function ManufactureSection() {
       className="bg-canvas py-20 text-ink md:py-28 dark:bg-obsidian dark:text-obsidian-ink"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <h2 className="max-w-[20ch] font-serif text-[var(--text-heading)] leading-[1.05] font-medium tracking-[-0.025em]">
+        <h2 className="max-w-[20ch] font-sans text-heading leading-[1.1] font-medium tracking-[-0.025em]">
           Artesanía suiza desde el valle
         </h2>
 

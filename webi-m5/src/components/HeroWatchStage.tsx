@@ -71,47 +71,53 @@ export function HeroWatchStage({
       aria-roledescription="carrusel"
       aria-label="Presentaciones Audemars Piguet 2026"
       onKeyDown={handleKeyDown}
-      className="bg-tapisserie-stage relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-20 pb-8 text-white md:pt-24 md:pb-10"
+      className="bg-tapisserie-stage relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 pb-8 text-white md:pt-28 md:pb-10"
     >
-      <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-5 py-4 md:px-10 lg:grid-cols-12 lg:gap-12">
-        <div
-          key={activeWatch.id}
-          className="animate-carrusel-texto order-2 flex flex-col items-start gap-5 lg:order-1 lg:col-span-5"
-        >
-          <h1 className="animate-llegada font-serif text-[clamp(2.15rem,4.2vw,3.95rem)] leading-[1.02] font-normal tracking-[-0.02em] text-white">
-            {activeWatch.name}
-          </h1>
+      <div className="mx-auto w-full max-w-7xl flex-1 px-5 py-4 md:px-10">
+        <p className="animate-llegada mb-8 text-[0.875rem] font-normal text-white/65 md:mb-15">
+          Presentamos las últimas novedades de 2026:
+        </p>
 
-          <div className="flex flex-col gap-1 tabular-nums">
-            <p className="text-[0.875rem] text-white/60">{activeWatch.reference}</p>
-            <p className="text-[1rem] font-medium text-white">{activeWatch.availability}</p>
-          </div>
-
-          <p className="max-w-[44ch] text-[1rem] leading-relaxed text-white/75">
-            {activeWatch.summary}
-          </p>
-
-          <div className="pt-1">
-            <button
-              type="button"
-              onClick={() => onRequestAppointment(activeWatch.id)}
-              className="inline-flex items-center justify-center border border-white/45 px-8 py-3.5 text-[0.875rem] font-medium text-white transition-[background-color,color,border-color] duration-200 ease-[var(--ease-horology)] hover:border-white hover:bg-white hover:text-[#050505]"
-            >
-              Concertar cita
-            </button>
-          </div>
-        </div>
-
-        <div className="animate-llegada-esfera order-1 flex items-center justify-center lg:order-2 lg:col-span-7">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div
             key={activeWatch.id}
-            className="animate-carrusel-reloj flex items-center justify-center px-4 md:px-8"
+            className="animate-carrusel-texto order-2 flex flex-col items-start gap-5 lg:order-1 lg:col-span-5"
           >
-            <img
-              src={activeWatch.image}
-              alt={activeWatch.alt}
-              className="h-[36svh] w-auto object-contain drop-shadow-[0_34px_70px_rgba(0,0,0,0.92)] sm:h-[44svh] lg:h-[62svh]"
-            />
+            <h1 className="animate-llegada font-watch text-[clamp(1.9rem,3.1vw,2.95rem)] leading-[1.08] font-medium tracking-[-0.015em] text-white lining-nums">
+              {activeWatch.name}
+            </h1>
+
+            <div className="flex flex-col gap-1 tabular-nums">
+              <p className="text-[0.875rem] text-white/60">{activeWatch.reference}</p>
+              <p className="text-[1rem] font-medium text-white">{activeWatch.availability}</p>
+            </div>
+
+            <p className="max-w-[44ch] text-[1rem] leading-relaxed text-white/75">
+              {activeWatch.summary}
+            </p>
+
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => onRequestAppointment(activeWatch.id)}
+                className="inline-flex items-center justify-center border border-white/45 px-8 py-3.5 text-[0.875rem] font-medium text-white transition-[background-color,color,border-color] duration-200 ease-[var(--ease-horology)] hover:border-white hover:bg-white hover:text-[#050505]"
+              >
+                Concertar cita
+              </button>
+            </div>
+          </div>
+
+          <div className="animate-llegada-esfera order-1 flex items-center justify-center lg:order-2 lg:col-span-7 lg:-mt-8">
+            <div
+              key={activeWatch.id}
+              className="animate-carrusel-reloj flex items-center justify-center px-4 md:px-8"
+            >
+              <img
+                src={activeWatch.image}
+                alt={activeWatch.alt}
+                className="h-[34svh] w-auto object-contain drop-shadow-[0_34px_70px_rgba(0,0,0,0.92)] sm:h-[42svh] lg:h-[58svh]"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -131,11 +137,10 @@ export function HeroWatchStage({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => onSelectWatch(piece.id)}
-                className={`border-b pb-1.5 text-left text-[0.875rem] transition-[color,border-color,opacity] duration-200 ease-[var(--ease-horology)] ${
-                  isSelected
-                    ? 'border-white font-medium text-white'
-                    : 'border-transparent text-white/50 hover:text-white/85'
-                }`}
+                className={`border-b pb-1.5 text-left text-[0.875rem] transition-[color,border-color,opacity] duration-200 ease-[var(--ease-horology)] ${isSelected
+                  ? 'border-white font-medium text-white'
+                  : 'border-transparent text-white/50 hover:text-white/85'
+                  }`}
               >
                 {piece.shortLabel}
               </button>
@@ -143,11 +148,7 @@ export function HeroWatchStage({
           })}
         </div>
 
-        <div className="flex items-center justify-between gap-4 md:justify-end">
-          <span className="text-[0.875rem] text-white/60 tabular-nums">
-            {activeIndex + 1} / {TIMEPIECES.length}
-          </span>
-
+        <div className="flex items-center justify-end">
           <div className="flex items-center gap-2">
             <button
               type="button"
