@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Tipografía de ingeniería industrial */
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Paleta Silver Studio (Modo Claro) */
+  --color-studio-bg: #F4F3EF;
+  --color-studio-surface: #EAE8E2;
+  --color-studio-panel: #FFFFFF;
+  --color-studio-ink: #141413;
+  --color-studio-muted: #575652;
+  --color-studio-line: #D2CFC7;
+  --color-signal: #EA4B17;
+  --color-signal-hover: #D13E0E;
+
+  /* Paleta Stealth Black (Modo Oscuro) */
+  --color-stealth-bg: #0F1012;
+  --color-stealth-surface: #17181B;
+  --color-stealth-panel: #1E2024;
+  --color-stealth-ink: #F2F1EC;
+  --color-stealth-muted: #A0A3AB;
+  --color-stealth-line: #2D3036;
+  --color-stealth-signal: #FF5A1F;
+  --color-stealth-signal-hover: #E64D15;
+
+  /* Indicadores LED semánticos */
+  --color-led-ok: #16A34A;
+  --color-led-ok-dark: #22C55E;
+  --color-led-warn: #D97706;
+  --color-led-warn-dark: #F59E0B;
+
+  /* Animación BONUS de encaje mecánico registrada en @theme */
+  --animate-snap: mechanical-snap 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mechanical-snap {
+  0% {
+    opacity: 0.35;
+    transform: translateY(-8px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-studio-bg);
+    color: var(--color-studio-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: var(--color-stealth-bg);
+    color: var(--color-stealth-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: #ffffff;
+  }
+}
+
+/* Retícula técnica sutil para el visor del chasis */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.055) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 241, 236, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 241, 236, 0.055) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-snap {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
