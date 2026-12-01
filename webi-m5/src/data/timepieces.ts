@@ -14,6 +14,8 @@ export interface Timepiece {
   description: string;
   image: string;
   alt: string;
+  detailImage: string;
+  detailAlt: string;
   specs: WatchSpec[];
 }
 
@@ -42,6 +44,81 @@ export interface BoutiqueLocation {
 
 export const TIMEPIECES: Timepiece[] = [
   {
+    id: 'perpetual-calendar',
+    shortLabel: 'Perpetual Calendar',
+    family: 'Royal Oak',
+    name: 'Royal Oak Perpetual Calendar',
+    reference: 'Ref. 26685XT.OO.1320XT.01',
+    availability: 'Precio bajo consulta',
+    summary:
+      'Estrena el calibre calado 7139 con calendario perpetuo intuitivo, fases lunares astronómicas y caja en titanio y BMG.',
+    description:
+      'Concebido para ajustar todas las indicaciones desde una sola corona sin correctores laterales, exhibe subesferas de zafiro ahumado sobre puentes biselados a mano.',
+    image: '/images/watches/calenderperpetual.avif',
+    alt: 'Audemars Piguet Royal Oak Perpetual Calendar en titanio con esfera esqueletizada y fase lunar astronómica.',
+    detailImage: '/images/watches/detail_calenderperpetual.avif',
+    detailAlt:
+      'Primer plano de la esfera calada del Royal Oak Perpetual Calendar mostrando subesferas, puentes rodiados y fase lunar.',
+    specs: [
+      { label: 'Caja', value: 'Titanio y BMG de 41 mm' },
+      { label: 'Esfera', value: 'Zafiro ahumado esqueletizado' },
+      { label: 'Calibre', value: 'Manufactura 7139 perpetuo' },
+      { label: 'Reserva de marcha', value: '55 horas' },
+      { label: 'Hermeticidad', value: '50 metros' },
+      { label: 'Referencia', value: '26685XT.OO.1320XT.01' },
+    ],
+  },
+  {
+    id: 'royal-oak-selfwinding',
+    shortLabel: 'Royal Oak Oro',
+    family: 'Royal Oak',
+    name: 'Royal Oak Selfwinding',
+    reference: 'Ref. 15550BA.OO.1356BA.01',
+    availability: 'Precio bajo consulta',
+    summary:
+      'Oro amarillo de 18 quilates y esfera verde esmeralda profunda en proporciones equilibradas de 37 mm.',
+    description:
+      'El contraste entre el cepillado vertical del oro amarillo, los ocho tornillos hexagonales de oro blanco y la esfera verde mineral actualiza un icono de 1972.',
+    image: '/images/watches/oakselfwinding.avif',
+    alt: 'Audemars Piguet Royal Oak Selfwinding en oro amarillo con esfera verde esmeralda.',
+    detailImage: '/images/watches/detail_oakselfwinding.avif',
+    detailAlt:
+      'Detalle del bisel octogonal en oro amarillo cepillado y esfera verde esmeralda del Royal Oak Selfwinding.',
+    specs: [
+      { label: 'Caja', value: 'Oro amarillo 18 quilates de 37 mm' },
+      { label: 'Esfera', value: 'Verde esmeralda lacada' },
+      { label: 'Calibre', value: 'Manufactura 5900 automático' },
+      { label: 'Reserva de marcha', value: '60 horas' },
+      { label: 'Hermeticidad', value: '50 metros' },
+      { label: 'Referencia', value: '15550BA.OO.1356BA.01' },
+    ],
+  },
+  {
+    id: 'concept-flying-tourbillon',
+    shortLabel: 'Concept Tourbillon',
+    family: 'Royal Oak Concept',
+    name: 'Royal Oak Concept Flying Tourbillon',
+    reference: 'Ref. 26656TI.GG.D002CA.01',
+    availability: 'Precio bajo consulta',
+    summary:
+      'Caja facetada de titanio arenado, fondo negro aventurina y jaula de tourbillon volante en contraste carmesí.',
+    description:
+      'La arquitectura contemporánea del Concept enmarca el calibre 2978 de cuerda manual con geometrías asimétricas y un tourbillon suspendido a las seis en punto.',
+    image: '/images/watches/flying.avif',
+    alt: 'Audemars Piguet Royal Oak Concept Flying Tourbillon en titanio arenado con jaula roja a las seis.',
+    detailImage: '/images/watches/detail_flying.avif',
+    detailAlt:
+      'Detalle macro del tourbillon volante carmesí y puentes esqueletizados del Royal Oak Concept Flying Tourbillon.',
+    specs: [
+      { label: 'Caja', value: 'Titanio arenado de 43 mm' },
+      { label: 'Esfera', value: 'Calada con aventurina negra' },
+      { label: 'Calibre', value: 'Manufactura 2978 manual' },
+      { label: 'Reserva de marcha', value: '72 horas' },
+      { label: 'Hermeticidad', value: '100 metros' },
+      { label: 'Referencia', value: '26656TI.GG.D002CA.01' },
+    ],
+  },
+  {
     id: 'serena-williams',
     shortLabel: 'Serena Williams',
     family: 'Royal Oak',
@@ -54,6 +131,9 @@ export const TIMEPIECES: Timepiece[] = [
       'Esta edición limitada une la arquitectura octogonal del Royal Oak con cerámica blanca de alta resistencia, ángulos pulidos a espejo y una esfera mineral irrepetible.',
     image: '/images/watches/serenaw.avif',
     alt: 'Audemars Piguet Royal Oak Selfwinding Chronograph Serena Williams Limited Edition en cerámica blanca y esfera rosa.',
+    detailImage: '/images/watches/detail_serenaw.avif',
+    detailAlt:
+      'Primer plano de la esfera en nácar rosa y bisel de cerámica blanca satinada de la edición Serena Williams.',
     specs: [
       { label: 'Caja', value: 'Cerámica blanca de 41 mm' },
       { label: 'Esfera', value: 'Nácar rosa texturizado' },
@@ -76,6 +156,9 @@ export const TIMEPIECES: Timepiece[] = [
       'El calibre 7124 calado convierte la mecánica interna en la propia esfera, equilibrando ligereza extrema en titanio con el brillo técnico del Bulk Metallic Glass.',
     image: '/images/watches/jumbo.avif',
     alt: 'Audemars Piguet Royal Oak Jumbo Extra-Thin Openworked en titanio con movimiento esqueleto rodiado.',
+    detailImage: '/images/watches/detail_jumbo.avif',
+    detailAlt:
+      'Detalle de los puentes rodiados y barrilete calado del Royal Oak Jumbo Extra-Thin Openworked.',
     specs: [
       { label: 'Caja', value: 'Titanio y BMG de 39 mm' },
       { label: 'Esfera', value: 'Calada rodiada con índices negros' },
@@ -83,50 +166,6 @@ export const TIMEPIECES: Timepiece[] = [
       { label: 'Reserva de marcha', value: '57 horas' },
       { label: 'Hermeticidad', value: '50 metros' },
       { label: 'Referencia', value: '16204XT.OO.1240XT.01' },
-    ],
-  },
-  {
-    id: 'perpetual-calendar',
-    shortLabel: 'Perpetual Calendar',
-    family: 'Royal Oak',
-    name: 'Royal Oak Perpetual Calendar',
-    reference: 'Ref. 26685XT.OO.1320XT.01',
-    availability: 'Precio bajo consulta',
-    summary:
-      'Estrena el calibre calado 7139 con calendario perpetuo intuitivo, fases lunares astronómicas y caja en titanio y BMG.',
-    description:
-      'Concebido para ajustar todas las indicaciones desde una sola corona sin correctores laterales, exhibe subesferas de zafiro ahumado sobre puentes biselados a mano.',
-    image: '/images/watches/calenderperpetual.avif',
-    alt: 'Audemars Piguet Royal Oak Perpetual Calendar en titanio con esfera esqueletizada y fase lunar astronómica.',
-    specs: [
-      { label: 'Caja', value: 'Titanio y BMG de 41 mm' },
-      { label: 'Esfera', value: 'Zafiro ahumado esqueletizado' },
-      { label: 'Calibre', value: 'Manufactura 7139 perpetuo' },
-      { label: 'Reserva de marcha', value: '55 horas' },
-      { label: 'Hermeticidad', value: '50 metros' },
-      { label: 'Referencia', value: '26685XT.OO.1320XT.01' },
-    ],
-  },
-  {
-    id: 'concept-flying-tourbillon',
-    shortLabel: 'Concept Tourbillon',
-    family: 'Royal Oak Concept',
-    name: 'Royal Oak Concept Flying Tourbillon',
-    reference: 'Ref. 26656TI.GG.D002CA.01',
-    availability: 'Precio bajo consulta',
-    summary:
-      'Caja facetada de titanio arenado, fondo negro aventurina y jaula de tourbillon volante en contraste carmesí.',
-    description:
-      'La arquitectura contemporánea del Concept enmarca el calibre 2978 de cuerda manual con geometrías asimétricas y un tourbillon suspendido a las seis en punto.',
-    image: '/images/watches/flying.avif',
-    alt: 'Audemars Piguet Royal Oak Concept Flying Tourbillon en titanio arenado con jaula roja a las seis.',
-    specs: [
-      { label: 'Caja', value: 'Titanio arenado de 43 mm' },
-      { label: 'Esfera', value: 'Calada con aventurina negra' },
-      { label: 'Calibre', value: 'Manufactura 2978 manual' },
-      { label: 'Reserva de marcha', value: '72 horas' },
-      { label: 'Hermeticidad', value: '100 metros' },
-      { label: 'Referencia', value: '26656TI.GG.D002CA.01' },
     ],
   },
   {
@@ -142,6 +181,9 @@ export const TIMEPIECES: Timepiece[] = [
       'Detrás de su silueta redonda se oculta una carrura octogonal pulida a mano. El grabado concéntrico de la esfera dirige la luz desde el centro hacia el realce graduado.',
     image: '/images/watches/selfwinding.avif',
     alt: 'Code 11.59 by Audemars Piguet Selfwinding en oro amarillo con esfera gris ahumada y correa de piel oscura.',
+    detailImage: '/images/watches/detail_selfwinding.avif',
+    detailAlt:
+      'Primer plano del grabado radial ahumado y caja en oro amarillo del Code 11.59 by Audemars Piguet Selfwinding.',
     specs: [
       { label: 'Caja', value: 'Oro amarillo 18 quilates de 41 mm' },
       { label: 'Esfera', value: 'Radial gris ahumado' },
@@ -149,28 +191,6 @@ export const TIMEPIECES: Timepiece[] = [
       { label: 'Reserva de marcha', value: '70 horas' },
       { label: 'Hermeticidad', value: '30 metros' },
       { label: 'Referencia', value: '15210BA.OO.A002CR.01' },
-    ],
-  },
-  {
-    id: 'royal-oak-selfwinding',
-    shortLabel: 'Royal Oak Oro',
-    family: 'Royal Oak',
-    name: 'Royal Oak Selfwinding',
-    reference: 'Ref. 15550BA.OO.1356BA.01',
-    availability: 'Precio bajo consulta',
-    summary:
-      'Oro amarillo de 18 quilates y esfera verde esmeralda profunda en proporciones equilibradas de 37 mm.',
-    description:
-      'El contraste entre el cepillado vertical del oro amarillo, los ocho tornillos hexagonales de oro blanco y la esfera verde mineral actualiza un icono de 1972.',
-    image: '/images/watches/oakselfwinding.avif',
-    alt: 'Audemars Piguet Royal Oak Selfwinding en oro amarillo con esfera verde esmeralda.',
-    specs: [
-      { label: 'Caja', value: 'Oro amarillo 18 quilates de 37 mm' },
-      { label: 'Esfera', value: 'Verde esmeralda lacada' },
-      { label: 'Calibre', value: 'Manufactura 5900 automático' },
-      { label: 'Reserva de marcha', value: '60 horas' },
-      { label: 'Hermeticidad', value: '50 metros' },
-      { label: 'Referencia', value: '15550BA.OO.1356BA.01' },
     ],
   },
 ];

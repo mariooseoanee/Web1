@@ -7,22 +7,23 @@ interface HeroWatchStageProps {
   onRequestAppointment: (id: string) => void;
 }
 
-const AUTO_ROTATE_MS = 6000;
+const AUTO_ROTATE_MS = 7000;
+const TOP_SCROLL_THRESHOLD = 48;
 
 export function HeroWatchStage({
   activeWatchId,
   onSelectWatch,
   onRequestAppointment,
 }: HeroWatchStageProps) {
-  const [isPaused, setIsPaused] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(() =>
+    typeof window === 'undefined' ? true : window.scrollY <= TOP_SCROLL_THRESHOLD,
+  );
 
   const activeIndex = Math.max(
     TIMEPIECES.findIndex((piece) => piece.id === activeWatchId),
     0,
   );
   const activeWatch = TIMEPIECES[activeIndex];
-  const prevWatch = TIMEPIECES[(activeIndex - 1 + TIMEPIECES.length) % TIMEPIECES.length];
-  const nextWatch = TIMEPIECES[(activeIndex + 1) % TIMEPIECES.length];
 
   const goToIndex = useCallback(
     (nextIndex: number) => {
@@ -33,8 +34,17 @@ export function HeroWatchStage({
   );
 
   useEffect(() => {
+    const onScroll = () => {
+      setIsAtTop(window.scrollY <= TOP_SCROLL_THRESHOLD);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || isPaused) {
+    if (reducedMotion || !isAtTop) {
       return;
     }
 
@@ -43,16 +53,14 @@ export function HeroWatchStage({
     }, AUTO_ROTATE_MS);
 
     return () => window.clearInterval(timer);
-  }, [activeIndex, goToIndex, isPaused]);
+  }, [activeIndex, goToIndex, isAtTop]);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      setIsPaused(true);
       goToIndex(activeIndex + 1);
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      setIsPaused(true);
       goToIndex(activeIndex - 1);
     }
   };
@@ -62,12 +70,10 @@ export function HeroWatchStage({
       id="inicio"
       aria-roledescription="carrusel"
       aria-label="Presentaciones Audemars Piguet 2026"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       onKeyDown={handleKeyDown}
       className="bg-tapisserie-stage relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-20 pb-8 text-white md:pt-24 md:pb-10"
     >
-      <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-5 py-4 md:px-10 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-5 py-4 md:px-10 lg:grid-cols-12 lg:gap-12">
         <div
           key={activeWatch.id}
           className="animate-carrusel-texto order-2 flex flex-col items-start gap-5 lg:order-1 lg:col-span-5"
@@ -97,51 +103,15 @@ export function HeroWatchStage({
         </div>
 
         <div className="animate-llegada-esfera order-1 flex items-center justify-center lg:order-2 lg:col-span-7">
-          <div className="relative flex w-full items-center justify-center">
-            <button
-              type="button"
-              onClick={() => {
-                setIsPaused(true);
-                goToIndex(activeIndex - 1);
-              }}
-              aria-label={`Ver ${prevWatch.name}`}
-              className="hidden h-[28svh] shrink-0 cursor-pointer items-center justify-center opacity-20 transition-[opacity,transform] duration-300 ease-[var(--ease-horology)] hover:opacity-50 xl:flex"
-            >
-              <img
-                src={prevWatch.image}
-                alt=""
-                aria-hidden="true"
-                className="h-full w-auto object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.85)]"
-              />
-            </button>
-
-            <div
-              key={activeWatch.id}
-              className="animate-carrusel-reloj relative z-10 flex items-center justify-center px-4 md:px-8"
-            >
-              <img
-                src={activeWatch.image}
-                alt={activeWatch.alt}
-                className="h-[34svh] w-auto object-contain drop-shadow-[0_32px_68px_rgba(0,0,0,0.92)] sm:h-[42svh] lg:h-[58svh]"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setIsPaused(true);
-                goToIndex(activeIndex + 1);
-              }}
-              aria-label={`Ver ${nextWatch.name}`}
-              className="hidden h-[28svh] shrink-0 cursor-pointer items-center justify-center opacity-20 transition-[opacity,transform] duration-300 ease-[var(--ease-horology)] hover:opacity-50 xl:flex"
-            >
-              <img
-                src={nextWatch.image}
-                alt=""
-                aria-hidden="true"
-                className="h-full w-auto object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.85)]"
-              />
-            </button>
+          <div
+            key={activeWatch.id}
+            className="animate-carrusel-reloj flex items-center justify-center px-4 md:px-8"
+          >
+            <img
+              src={activeWatch.image}
+              alt={activeWatch.alt}
+              className="h-[36svh] w-auto object-contain drop-shadow-[0_34px_70px_rgba(0,0,0,0.92)] sm:h-[44svh] lg:h-[62svh]"
+            />
           </div>
         </div>
       </div>
@@ -160,10 +130,7 @@ export function HeroWatchStage({
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => {
-                  setIsPaused(true);
-                  onSelectWatch(piece.id);
-                }}
+                onClick={() => onSelectWatch(piece.id)}
                 className={`border-b pb-1.5 text-left text-[0.875rem] transition-[color,border-color,opacity] duration-200 ease-[var(--ease-horology)] ${
                   isSelected
                     ? 'border-white font-medium text-white'
@@ -184,10 +151,7 @@ export function HeroWatchStage({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => {
-                setIsPaused(true);
-                goToIndex(activeIndex - 1);
-              }}
+              onClick={() => goToIndex(activeIndex - 1)}
               aria-label="Reloj anterior"
               className="inline-flex h-10 w-10 items-center justify-center border border-white/25 text-white transition-[border-color,background-color,color] duration-200 hover:border-white hover:bg-white hover:text-[#050505]"
             >
@@ -206,10 +170,7 @@ export function HeroWatchStage({
             </button>
             <button
               type="button"
-              onClick={() => {
-                setIsPaused(true);
-                goToIndex(activeIndex + 1);
-              }}
+              onClick={() => goToIndex(activeIndex + 1)}
               aria-label="Siguiente reloj"
               className="inline-flex h-10 w-10 items-center justify-center border border-white/25 text-white transition-[border-color,background-color,color] duration-200 hover:border-white hover:bg-white hover:text-[#050505]"
             >

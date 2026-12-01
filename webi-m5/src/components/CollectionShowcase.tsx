@@ -24,20 +24,24 @@ export function CollectionShowcase({
             Presentaciones de 2026
           </h2>
           <p className="max-w-[42ch] text-[0.875rem] text-muted dark:text-obsidian-muted">
-            Seleccione cualquiera de las seis novedades para consultar su arquitectura y calibre.
+            Seleccione cualquiera de las seis novedades para examinar el detalle de su esfera y
+            especificaciones.
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
-          <div className="flex items-center justify-center border border-hairline bg-surface px-8 py-12 lg:col-span-5 dark:border-obsidian-hairline dark:bg-obsidian-surface">
-            <img
-              src={activePiece.image}
-              alt={activePiece.alt}
-              className="h-[34svh] w-auto object-contain drop-shadow-[0_22px_36px_rgba(0,0,0,0.22)] md:h-[42svh] dark:drop-shadow-[0_28px_46px_rgba(0,0,0,0.8)]"
-            />
+          <div className="lg:col-span-6">
+            <div className="aspect-[955/750] w-full overflow-hidden border border-hairline bg-surface dark:border-obsidian-hairline dark:bg-obsidian-surface">
+              <img
+                key={activePiece.id}
+                src={activePiece.detailImage}
+                alt={activePiece.detailAlt}
+                className="animate-carrusel-texto h-full w-full object-cover"
+              />
+            </div>
           </div>
 
-          <div className="flex flex-col gap-6 lg:col-span-7">
+          <div className="flex flex-col gap-6 lg:col-span-6">
             <div className="flex flex-col gap-2">
               <h3 className="font-serif text-[var(--text-heading)] leading-[1.08] font-medium tracking-[-0.02em] text-ink dark:text-obsidian-ink">
                 {activePiece.name}
