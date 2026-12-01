@@ -19,11 +19,8 @@ export function CollectionShowcase({
       className="border-t border-hairline bg-canvas py-20 text-ink md:py-28 dark:border-obsidian-hairline dark:bg-obsidian dark:text-obsidian-ink"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 md:flex-row md:items-end dark:border-obsidian-hairline">
-          <h2 className="max-w-[18ch] font-sans text-heading leading-[1.1] font-medium tracking-[-0.025em]">
-            Presentaciones de 2026
-          </h2>
-          <p className="max-w-[42ch] text-[0.875rem] text-muted dark:text-obsidian-muted">
+        <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 md:flex-row dark:border-obsidian-hairline">
+          <p className="text-[0.875rem] text-muted dark:text-obsidian-muted">
             Seleccione cualquiera de las seis novedades para examinar el detalle de su esfera y
             especificaciones.
           </p>
@@ -36,7 +33,7 @@ export function CollectionShowcase({
                 key={activePiece.id}
                 src={activePiece.detailImage}
                 alt={activePiece.detailAlt}
-                className="animate-carrusel-texto h-full w-full object-cover"
+                className="motion-safe:animate-carrusel-texto h-full w-full object-cover"
               />
             </div>
           </div>
@@ -72,7 +69,7 @@ export function CollectionShowcase({
               <button
                 type="button"
                 onClick={() => onRequestAppointment(activePiece.id)}
-                className="inline-flex items-center justify-center border border-ink px-8 py-3.5 text-[0.875rem] font-medium text-ink transition-[background-color,color,border-color] duration-200 ease-[var(--ease-horology)] hover:bg-ink hover:text-canvas dark:border-obsidian-ink/60 dark:text-obsidian-ink dark:hover:border-obsidian-ink dark:hover:bg-obsidian-ink dark:hover:text-obsidian"
+                className="inline-flex items-center justify-center border border-ink px-8 py-3.5 text-[0.875rem] font-medium text-ink transition-[background-color,color,border-color] duration-200 ease-[var(--ease-horology)] hover:bg-ink hover:text-canvas focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-ink/60 dark:text-obsidian-ink dark:hover:border-obsidian-ink dark:hover:bg-obsidian-ink dark:hover:text-obsidian dark:focus-visible:ring-obsidian-ink"
               >
                 Concertar cita privada
               </button>
@@ -88,11 +85,10 @@ export function CollectionShowcase({
                 key={piece.id}
                 type="button"
                 onClick={() => onSelectTimepiece(piece.id)}
-                className={`group flex flex-col justify-between gap-6 p-7 text-left transition-[background-color] duration-200 ease-[var(--ease-horology)] ${
-                  isSelected
-                    ? 'bg-surface dark:bg-obsidian-elevated'
-                    : 'bg-canvas hover:bg-surface/70 dark:bg-obsidian dark:hover:bg-obsidian-surface'
-                }`}
+                className={`group flex flex-col justify-between gap-6 p-7 text-left transition-[background-color] duration-200 ease-[var(--ease-horology)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink dark:focus-visible:ring-obsidian-ink ${isSelected
+                  ? 'bg-surface dark:bg-obsidian-elevated'
+                  : 'bg-canvas hover:bg-surface/70 dark:bg-obsidian dark:hover:bg-obsidian-surface'
+                  }`}
               >
                 <div className="flex h-48 w-full items-center justify-center">
                   <img

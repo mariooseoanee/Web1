@@ -6,8 +6,10 @@ import { HeroWatchStage } from './components/HeroWatchStage';
 import { ManufactureSection } from './components/ManufactureSection';
 import { Navbar } from './components/Navbar';
 import { TIMEPIECES } from './data/timepieces';
+import { useTheme } from './hooks/useTheme';
 
 export function App() {
+  const { theme, toggleTheme } = useTheme();
   const [selectedTimepieceId, setSelectedTimepieceId] = useState(TIMEPIECES[0].id);
 
   const handleRequestAppointment = (id: string) => {
@@ -18,7 +20,7 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-canvas text-ink dark:bg-obsidian dark:text-obsidian-ink">
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <HeroWatchStage
           activeWatchId={selectedTimepieceId}

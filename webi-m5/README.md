@@ -1,75 +1,30 @@
-# React + TypeScript + Vite
+# Audemars Piguet | Presentaciones 2026
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Misión M5 · Pixel Perfect — Desarrollo Web I.
 
-Currently, two official plugins are available:
+Landing page minimalista de alta relojería centrada en las presentaciones 2026 de Audemars Piguet, desarrollada con React, TypeScript, Vite y Tailwind CSS v4 en configuración CSS-first (`@import "tailwindcss"` y `@theme`, sin `tailwind.config.js`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Cómo probarlo
 
-## React Compiler
+1. Instala las dependencias con `npm install`.
+2. Inicia el servidor de desarrollo con `npm run dev`.
+3. Para validar tipos, empaquetado y reglas de estilo ejecuta `npm run lint` y `npm run build`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Sistema de diseño y requisitos técnicos
 
-## Expanding the ESLint configuration
+- **Tailwind CSS v4 CSS-first**: toda la configuración reside en [index.css](src/index.css) mediante `@import "tailwindcss"`, `@custom-variant dark` y tokens propios dentro de `@theme` (paleta obsidiana `#050505` para modo oscuro, galería mineral `#f7f7f6` para modo claro, tipografía serif/sans y escala tipográfica de 3 niveles bajo el hero).
+- **Carrusel de llegada 2026 sobre fondo Tapisserie**: en [HeroWatchStage.tsx](src/components/HeroWatchStage.tsx), los seis relojes de 2026 rotan automáticamente cada 7 segundos únicamente mientras el usuario permanece en la cabecera superior (se pausa al hacer scroll para explorar con calma y se reanuda al volver arriba), sincronizando título, referencia y descripción.
+- **Mobile-first y breakpoints**: diseño responsive para 360px, 768px y 1280px, con cabecera minimalista de wordmark centrado en [Navbar.tsx](src/components/Navbar.tsx) y menú desplegable accesible en pantallas pequeñas.
+- **Flexbox y Grid**: Flexbox para navegación, selectores por pestañas y barras de control; CSS Grid de 12 columnas con vista macro de detalle (`detail_*.avif`) y cuadrícula de filetes `1px` para las seis novedades en [CollectionShowcase.tsx](src/components/CollectionShowcase.tsx), calibres en [CalibreSection.tsx](src/components/CalibreSection.tsx) y reserva en [BoutiqueSection.tsx](src/components/BoutiqueSection.tsx).
+- **Modo oscuro (`dark:`)**: la página abre en estética obsidiana minimalista y permite alternar a modo claro con persistencia en `localStorage` desde la barra superior.
+- **Bonus (`@keyframes` en `@theme`)**: utilidades `--animate-llegada`, `--animate-llegada-esfera`, `--animate-llegada-sutil`, `--animate-carrusel-reloj` y `--animate-carrusel-texto` registradas en `@theme`, respetando `@media (prefers-reduced-motion: reduce)`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Uso de IA
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Utilicé un asistente de IA (Gemini) para estructurar la dirección visual minimalista inspirada en el patrón Grande Tapisserie sobre fondo negro, generar las fotografías complementarias de calibre y taller (`public/images/calibre-macro.jpg` y `public/images/atelier-brassus.jpg`), e implementar los componentes de React, la rotación sincronizada del carrusel y el sistema de tokens `@theme` en Tailwind CSS v4. Las seis fotografías `.avif` de los relojes de 2026 en `public/images/watches/` fueron aportadas directamente para el catálogo.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Autopsia
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+1. **Catálogo centralizado**: `src/data/timepieces.ts` define los seis modelos de 2026 (*Royal Oak Selfwinding Chronograph "Serena Williams" Limited Edition*, *Royal Oak "Jumbo" Extra-Thin Openworked*, *Royal Oak Perpetual Calendar*, *Royal Oak Concept Flying Tourbillon*, *Code 11.59 by Audemars Piguet Selfwinding* y *Royal Oak Selfwinding*).
+2. **Estado sincronizado**: `App.tsx` coordina el reloj activo entre el carrusel inicial, la ficha y galería de `#coleccion`, y el selector del formulario de cita privada en `#boutique`.
+3. **Accesibilidad y contraste**: soporte de teclado (`ArrowLeft` / `ArrowRight`) y atributos ARIA en listas de pestañas (`role="tab"`, `aria-selected`), contraste verificado en tema oscuro y claro, y desactivación de animaciones con `prefers-reduced-motion`.

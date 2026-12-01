@@ -31,7 +31,7 @@ export function BoutiqueSection({
       className="border-t border-hairline bg-surface py-20 text-ink md:py-28 dark:border-obsidian-hairline dark:bg-obsidian-surface dark:text-obsidian-ink"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="flex flex-col gap-6 lg:col-span-5">
             <h2 className="max-w-[18ch] font-sans text-heading leading-[1.1] font-medium tracking-[-0.025em]">
               Concierte una visita privada
@@ -79,7 +79,7 @@ export function BoutiqueSection({
                       setFullName('');
                       setEmail('');
                     }}
-                    className="mt-2 inline-flex items-center justify-center border border-hairline px-7 py-3 text-[0.875rem] font-medium text-ink transition-[border-color,background-color,color] duration-200 hover:border-ink hover:bg-ink hover:text-canvas dark:border-obsidian-hairline dark:text-obsidian-ink dark:hover:border-obsidian-ink dark:hover:bg-obsidian-ink dark:hover:text-obsidian"
+                    className="mt-2 inline-flex items-center justify-center border border-hairline px-7 py-3 text-[0.875rem] font-medium text-ink transition-[border-color,background-color,color] duration-200 hover:border-ink hover:bg-ink hover:text-canvas focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-hairline dark:text-obsidian-ink dark:hover:border-obsidian-ink dark:hover:bg-obsidian-ink dark:hover:text-obsidian dark:focus-visible:ring-obsidian-ink"
                   >
                     Realizar otra consulta
                   </button>
@@ -101,7 +101,7 @@ export function BoutiqueSection({
                       value={fullName}
                       onChange={(event) => setFullName(event.target.value)}
                       placeholder="Sofía Valdivieso"
-                      className="w-full border-b border-hairline bg-transparent py-2.5 text-[1rem] text-ink placeholder:text-muted/60 focus:border-ink focus:outline-none dark:border-obsidian-hairline dark:text-obsidian-ink dark:placeholder:text-obsidian-muted/60 dark:focus:border-obsidian-ink"
+                      className="w-full border-b border-hairline bg-transparent py-2.5 text-[1rem] text-ink placeholder:text-muted/80 focus:border-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-hairline dark:text-obsidian-ink dark:placeholder:text-obsidian-muted/80 dark:focus:border-obsidian-ink dark:focus-visible:ring-obsidian-ink"
                     />
                   </div>
 
@@ -120,7 +120,7 @@ export function BoutiqueSection({
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       placeholder="sofia@ejemplo.com"
-                      className="w-full border-b border-hairline bg-transparent py-2.5 text-[1rem] text-ink placeholder:text-muted/60 focus:border-ink focus:outline-none dark:border-obsidian-hairline dark:text-obsidian-ink dark:placeholder:text-obsidian-muted/60 dark:focus:border-obsidian-ink"
+                      className="w-full border-b border-hairline bg-transparent py-2.5 text-[1rem] text-ink placeholder:text-muted/80 focus:border-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-hairline dark:text-obsidian-ink dark:placeholder:text-obsidian-muted/80 dark:focus:border-obsidian-ink dark:focus-visible:ring-obsidian-ink"
                     />
                   </div>
 
@@ -136,7 +136,7 @@ export function BoutiqueSection({
                       name="boutique"
                       value={boutique}
                       onChange={(event) => setBoutique(event.target.value)}
-                      className="w-full border-b border-hairline bg-surface-elevated py-2.5 text-[1rem] text-ink focus:border-ink focus:outline-none dark:border-obsidian-hairline dark:bg-obsidian-elevated dark:text-obsidian-ink dark:focus:border-obsidian-ink"
+                      className="w-full border-b border-hairline bg-surface-elevated py-2.5 text-[1rem] text-ink focus:border-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-hairline dark:bg-obsidian-elevated dark:text-obsidian-ink dark:focus:border-obsidian-ink dark:focus-visible:ring-obsidian-ink"
                     >
                       {BOUTIQUES.map((location) => (
                         <option key={location.city} value={location.city}>
@@ -158,7 +158,7 @@ export function BoutiqueSection({
                       name="timepiece"
                       value={selectedPiece.id}
                       onChange={(event) => onSelectTimepiece(event.target.value)}
-                      className="w-full border-b border-hairline bg-surface-elevated py-2.5 text-[1rem] text-ink focus:border-ink focus:outline-none dark:border-obsidian-hairline dark:bg-obsidian-elevated dark:text-obsidian-ink dark:focus:border-obsidian-ink"
+                      className="w-full border-b border-hairline bg-surface-elevated py-2.5 text-[1rem] text-ink focus:border-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-hairline dark:bg-obsidian-elevated dark:text-obsidian-ink dark:focus:border-obsidian-ink dark:focus-visible:ring-obsidian-ink"
                     >
                       {TIMEPIECES.map((piece) => (
                         <option key={piece.id} value={piece.id}>
@@ -171,7 +171,7 @@ export function BoutiqueSection({
                   <div className="flex flex-col items-start gap-4 pt-2 sm:col-span-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center border border-ink bg-ink px-8 py-3.5 text-[0.875rem] font-medium text-canvas transition-[background-color,color,border-color] duration-200 ease-[var(--ease-horology)] hover:bg-transparent hover:text-ink dark:border-obsidian-ink dark:bg-obsidian-ink dark:text-obsidian dark:hover:bg-transparent dark:hover:text-obsidian-ink"
+                      className="inline-flex items-center justify-center border border-ink bg-ink px-8 py-3.5 text-[0.875rem] font-medium text-canvas transition-[background-color,color,border-color] duration-200 ease-[var(--ease-horology)] hover:bg-transparent hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-ink dark:bg-obsidian-ink dark:text-obsidian dark:hover:bg-transparent dark:hover:text-obsidian-ink dark:focus-visible:ring-obsidian-ink"
                     >
                       Confirmar solicitud
                     </button>
