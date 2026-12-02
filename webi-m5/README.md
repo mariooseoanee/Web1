@@ -1,30 +1,33 @@
-# Audemars Piguet | Presentaciones 2026
+# Audemars Piguet · Presentaciones 2026
+Misión M5 · Pixel Perfect — Web Development I.
 
-Misión M5 · Pixel Perfect — Desarrollo Web I.
-
-Landing page minimalista de alta relojería centrada en las presentaciones 2026 de Audemars Piguet, desarrollada con React, TypeScript, Vite y Tailwind CSS v4 en configuración CSS-first (`@import "tailwindcss"` y `@theme`, sin `tailwind.config.js`).
+Consiste en maquetar una landing page editorial de las novedades 2026 de Audemars Piguet en react + typescript con tailwind css v4 (configuración CSS-first con @import "tailwindcss" y @theme, sin tailwind.config.js).
+Esta landing es responsive de móvil (360px) a tablet (768px) y escritorio (1280px) y con modo claro/oscuro (dark).
 
 ## Cómo probarlo
+Instala las dependencias con `npm install` y arranca el servidor con `npm run dev`
 
-1. Instala las dependencias con `npm install`.
-2. Inicia el servidor de desarrollo con `npm run dev`.
-3. Para validar tipos, empaquetado y reglas de estilo ejecuta `npm run lint` y `npm run build`.
+Al entrar aparece primero el reloj centrado sin barra de navegación y, al hacer scroll, se despieza en canvas hasta dar paso a la cabecera y al carrusel de las seis novedades de 2026 (que rotan cada 7 segundos mientras están en pantalla).
 
-## Sistema de diseño y requisitos técnicos
-
-- **Tailwind CSS v4 CSS-first**: toda la configuración reside en [index.css](src/index.css) mediante `@import "tailwindcss"`, `@custom-variant dark` y tokens propios dentro de `@theme` (paleta obsidiana `#050505` para modo oscuro, galería mineral `#f7f7f6` para modo claro, tipografía serif/sans y escala tipográfica de 3 niveles bajo el hero).
-- **Carrusel de llegada 2026 sobre fondo Tapisserie**: en [HeroWatchStage.tsx](src/components/HeroWatchStage.tsx), los seis relojes de 2026 rotan automáticamente cada 7 segundos únicamente mientras el usuario permanece en la cabecera superior (se pausa al hacer scroll para explorar con calma y se reanuda al volver arriba), sincronizando título, referencia y descripción.
-- **Mobile-first y breakpoints**: diseño responsive para 360px, 768px y 1280px, con cabecera minimalista de wordmark centrado en [Navbar.tsx](src/components/Navbar.tsx) y menú desplegable accesible en pantallas pequeñas.
-- **Flexbox y Grid**: Flexbox para navegación, selectores por pestañas y barras de control; CSS Grid de 12 columnas con vista macro de detalle (`detail_*.avif`) y cuadrícula de filetes `1px` para las seis novedades en [CollectionShowcase.tsx](src/components/CollectionShowcase.tsx), calibres en [CalibreSection.tsx](src/components/CalibreSection.tsx) y reserva en [BoutiqueSection.tsx](src/components/BoutiqueSection.tsx).
-- **Modo oscuro (`dark:`)**: la página abre en estética obsidiana minimalista y permite alternar a modo claro con persistencia en `localStorage` desde la barra superior.
-- **Bonus (`@keyframes` en `@theme`)**: utilidades `--animate-llegada`, `--animate-llegada-esfera`, `--animate-llegada-sutil`, `--animate-carrusel-reloj` y `--animate-carrusel-texto` registradas en `@theme`, respetando `@media (prefers-reduced-motion: reduce)`.
+Haciendo scroll puedes cambiar y visualizar en detalle los seis modelos desde la grid del catálogo para ver su foto macro y ficha técnica, tambien se pueden ver los calibres de 2026, probar el formulario de cita privada y cambiar entre modo oscuro y claro desde el botón superior.
 
 ## Uso de IA
+Utilicé Gemini (Antigravity) para estructurar los componentes, definir los tokens y animaciones `@keyframes` del bonus en `@theme`, generar el SVG del fondo (del carrusel de reoljes).
 
-Utilicé un asistente de IA (Gemini) para estructurar la dirección visual minimalista inspirada en el patrón Grande Tapisserie sobre fondo negro, generar las fotografías complementarias de calibre y taller (`public/images/calibre-macro.jpg` y `public/images/atelier-brassus.jpg`), e implementar los componentes de React, la rotación sincronizada del carrusel y el sistema de tokens `@theme` en Tailwind CSS v4. Las seis fotografías `.avif` de los relojes de 2026 en `public/images/watches/` fueron aportadas directamente para el catálogo.
+Una de las principales aportaciones de la IA, fue la secuencia inicial de desarmado de un reloj, que al entrar aparece únicamente el reloj centrado sobre fondo blanco sin navbar ni nada.
+Al hacer scroll se reproducen 120 fotogramas hasta completarlo y enlazar directamente con la pantalla siguiente. 
+Esta idea a sido sacada de un reel de instagram, donde con la ayida de la IA se generaba una imagen de un componente desarmado y se pedia un video a la IA del proceso desde el componente hasta que se desmonta.
+Luego se vuelve a pedir que se coja cada uno de los frames y con ellos (120 en .webp) se genera una animación del reloj.
+
+Se aplico mucho para cambios de tipografia, para animaciones, y para solucionar errores de responsividad sobretodo de animaciones y tamaños en móviles.
 
 ## Autopsia
+1. Una decisión igual totalmente innecesaria igual fue cargar 120 .webp en canvas: opté por extraer 120 fotogramas `.webp` ya que era la única forma que pensé de que el scroll funcionase de forma fluida. 
+Descarté usar un video por el retorno que hacia al retroceder el scroll y una falta de animaciones.
 
-1. **Catálogo centralizado**: `src/data/timepieces.ts` define los seis modelos de 2026 (*Royal Oak Selfwinding Chronograph "Serena Williams" Limited Edition*, *Royal Oak "Jumbo" Extra-Thin Openworked*, *Royal Oak Perpetual Calendar*, *Royal Oak Concept Flying Tourbillon*, *Code 11.59 by Audemars Piguet Selfwinding* y *Royal Oak Selfwinding*).
-2. **Estado sincronizado**: `App.tsx` coordina el reloj activo entre el carrusel inicial, la ficha y galería de `#coleccion`, y el selector del formulario de cita privada en `#boutique`.
-3. **Accesibilidad y contraste**: soporte de teclado (`ArrowLeft` / `ArrowRight`) y atributos ARIA en listas de pestañas (`role="tab"`, `aria-selected`), contraste verificado en tema oscuro y claro, y desactivación de animaciones con `prefers-reduced-motion`.
+2. Transición sin espacio en blanco entre el reloj desmontado y el carrusel: para que al terminar apareciera directamente la siguiente pantalla sin tener que seguir bajando por un hueco vacío, subí la sección del carrusel encima del final del despiece con un margen negativo (`motion-safe:-mt-[100svh]`) y se retrasan sus animaciones hasta que entra en pantalla (`IntersectionObserver`). No se quedó una sección debajo de la otra de forma normal porque quedaba una pantalla vacía entre medias, aunque esto hace que la transición dependa de la altura fija.
+
+3. Modo oscuro manual y un único patrón SVG para el fondo: se usa `@custom-variant dark` controlado por un botón en la navbar con localStorage y se definieron todos los colores, tipografías, tamaños dentro de `@theme`. 
+Para el fondo de cuadrados del carrusel se usó un único SVG con que solo cambia de color con `dark:`, descartando mantener dos fondos CSS separados que acababan rompiendo el mosaico y complicando el mantenimiento.
+
+4. Organización de componentes y extras: dividí la landing en `ExplodedWatchCanvas`, `Navbar`, `HeroWatchStage`, `CollectionShowcase`, `CalibreSection`, `ManufactureSection`, `BoutiqueSection` y `Footer`, combinando Flexbox y Grid (360px, 768px y 1280px), manteniendo el contraste por encima de WCAG AA en claro y oscuro y registrando las 6 animaciones `@keyframes` del bonus en `@theme` condicionadas con el motion-safe. 
