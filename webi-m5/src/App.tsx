@@ -3,6 +3,7 @@ import { BoutiqueSection } from './components/BoutiqueSection';
 import { CalibreSection } from './components/CalibreSection';
 import { CollectionShowcase } from './components/CollectionShowcase';
 import { ExplodedWatchCanvas } from './components/ExplodedWatchCanvas';
+import { Footer } from './components/Footer';
 import { HeroWatchStage } from './components/HeroWatchStage';
 import { ManufactureSection } from './components/ManufactureSection';
 import { Navbar } from './components/Navbar';
@@ -72,6 +73,7 @@ export function App() {
           onSelectTimepiece={setSelectedTimepieceId}
         />
       </main>
+      <Footer />
     </div>
   );
 }

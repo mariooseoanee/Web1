@@ -10,12 +10,10 @@
   --color-canvas: #f7f7f6;
   --color-surface: #efeff0;
   --color-surface-elevated: #ffffff;
+  --color-studio: #d3dad8;
   --color-ink: #0a0b0b;
   --color-muted: #4b504f;
   --color-hairline: #dadede;
-  --color-accent: #0f3d2e;
-  --color-accent-hover: #175742;
-  --color-atelier: #0a1411;
 
   /* Obsidiana Audemars Piguet (Modo oscuro) */
   --color-obsidian: #050505;
@@ -24,8 +22,6 @@
   --color-obsidian-ink: #f4f4f2;
   --color-obsidian-muted: #a1a6a4;
   --color-obsidian-hairline: #232625;
-  --color-accent-dark: #f4f4f2;
-  --color-accent-dark-hover: #d8dcd9;
 
   --text-heading: clamp(2rem, 3.3vw, 3rem);
   --text-body: 1rem;

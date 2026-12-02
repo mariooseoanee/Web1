@@ -10,14 +10,14 @@ export function CalibreSection() {
       id="calibres"
       className="border-t border-hairline bg-surface py-20 text-ink md:py-28 dark:border-obsidian-hairline dark:bg-obsidian-surface dark:text-obsidian-ink"
     >
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
+      <div className="mx-auto max-w-7xl px-5 md:px-10 xl:px-12">
         <h2 className="max-w-[20ch] font-sans text-heading leading-[1.1] font-medium tracking-[-0.025em] text-ink dark:text-obsidian-ink">
           Precisión visible en cada puente
         </h2>
 
-        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
+        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14 xl:gap-18">
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <p className="max-w-[52ch] text-[1rem] leading-relaxed text-muted dark:text-obsidian-muted">
+            <p className="max-w-[52ch] text-body leading-relaxed text-muted dark:text-obsidian-muted">
               Un movimiento de Audemars Piguet reúne geometría mecánica y trabajo manual paciente.
               Cada puente y cada tornillo reflejan la luz sin artificios.
             </p>
@@ -36,13 +36,13 @@ export function CalibreSection() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveId(detail.id)}
-                    className={`flex flex-col items-start gap-2 border-b border-hairline py-5 text-left transition-[color,border-color,opacity] duration-200 ease-[var(--ease-horology)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-hairline dark:focus-visible:ring-obsidian-ink ${
+                    className={`flex flex-col items-start gap-2 border-b border-hairline py-5 text-left transition-[color,border-color,opacity] duration-200 ease-horology focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-hairline dark:focus-visible:ring-obsidian-ink ${
                       isSelected
                         ? 'text-ink dark:text-obsidian-ink'
                         : 'text-muted hover:text-ink dark:text-obsidian-muted dark:hover:text-obsidian-ink'
                     }`}
                   >
-                    <span className="flex w-full items-center justify-between text-[1rem] font-medium">
+                    <span className="flex w-full items-center justify-between text-body font-medium">
                       <span>{detail.title}</span>
                       <span
                         aria-hidden="true"
@@ -54,7 +54,7 @@ export function CalibreSection() {
                       />
                     </span>
                     {isSelected && (
-                      <span className="text-[1rem] leading-relaxed text-muted dark:text-obsidian-muted">
+                      <span className="text-body leading-relaxed text-muted dark:text-obsidian-muted">
                         {detail.summary}
                       </span>
                     )}
@@ -76,10 +76,8 @@ export function CalibreSection() {
             <dl className="grid grid-cols-2 gap-6 border-t border-hairline pt-6 tabular-nums sm:grid-cols-4 dark:border-obsidian-hairline">
               {activeItem.metrics.map((metric) => (
                 <div key={metric.label} className="flex flex-col gap-1">
-                  <dt className="text-[0.875rem] text-muted dark:text-obsidian-muted">
-                    {metric.label}
-                  </dt>
-                  <dd className="text-[1rem] font-medium text-ink dark:text-obsidian-ink">
+                  <dt className="text-sm text-muted dark:text-obsidian-muted">{metric.label}</dt>
+                  <dd className="text-body font-medium text-ink dark:text-obsidian-ink">
                     {metric.value}
                   </dd>
                 </div>

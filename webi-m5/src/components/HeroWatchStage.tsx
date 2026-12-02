@@ -129,16 +129,16 @@ export function HeroWatchStage({
         <div className="absolute inset-y-0 left-0 hidden w-[48%] bg-gradient-to-r from-canvas via-canvas/85 to-transparent lg:block dark:from-obsidian dark:via-obsidian/85" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-5 py-4 md:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-5 py-4 md:px-10 xl:px-12">
         <p
-          className={`mb-8 text-[0.875rem] font-normal text-muted md:mb-15 dark:text-obsidian-muted ${
+          className={`mb-8 text-sm font-normal text-muted md:mb-15 dark:text-obsidian-muted ${
             hasRevealed ? 'motion-safe:animate-llegada' : 'opacity-0'
           }`}
         >
           Presentamos las últimas novedades de 2026:
         </p>
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-5">
             <div
               key={activeWatch.id}
@@ -155,15 +155,15 @@ export function HeroWatchStage({
               </h1>
 
               <div className="flex flex-col gap-1 tabular-nums">
-                <p className="text-[0.875rem] text-muted dark:text-obsidian-muted">
+                <p className="text-sm text-muted dark:text-obsidian-muted">
                   {activeWatch.reference}
                 </p>
-                <p className="text-[1rem] font-medium text-ink dark:text-obsidian-ink">
+                <p className="text-body font-medium text-ink dark:text-obsidian-ink">
                   {activeWatch.availability}
                 </p>
               </div>
 
-              <p className="max-w-[44ch] text-[1rem] leading-relaxed text-muted dark:text-obsidian-muted">
+              <p className="max-w-[44ch] text-body leading-relaxed text-muted dark:text-obsidian-muted">
                 {activeWatch.summary}
               </p>
             </div>
@@ -172,7 +172,7 @@ export function HeroWatchStage({
               <button
                 type="button"
                 onClick={() => onRequestAppointment(activeWatch.id)}
-                className="inline-flex items-center justify-center border border-ink px-8 py-3.5 text-[0.875rem] font-medium text-ink transition-[background-color,color,border-color] duration-200 ease-[var(--ease-horology)] hover:bg-ink hover:text-canvas focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-ink/50 dark:text-obsidian-ink dark:hover:border-obsidian-ink dark:hover:bg-obsidian-ink dark:hover:text-obsidian dark:focus-visible:ring-obsidian-ink"
+                className="inline-flex items-center justify-center border border-ink px-8 py-3.5 text-sm font-medium text-ink transition-[background-color,color,border-color] duration-200 ease-horology hover:bg-ink hover:text-canvas focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:border-obsidian-ink/50 dark:text-obsidian-ink dark:hover:border-obsidian-ink dark:hover:bg-obsidian-ink dark:hover:text-obsidian dark:focus-visible:ring-obsidian-ink"
               >
                 Concertar cita
               </button>
@@ -193,7 +193,7 @@ export function HeroWatchStage({
               <img
                 src={activeWatch.image}
                 alt={activeWatch.alt}
-                className="h-[34svh] w-auto object-contain drop-shadow-[0_24px_44px_rgba(10,11,11,0.18)] sm:h-[42svh] lg:h-[58svh] dark:drop-shadow-[0_34px_70px_rgba(0,0,0,0.92)]"
+                className="h-[34svh] w-auto object-contain drop-shadow-[0_24px_44px_rgba(10,11,11,0.18)] sm:h-[42svh] lg:h-[58svh] xl:h-[62svh] dark:drop-shadow-[0_34px_70px_rgba(0,0,0,0.92)]"
               />
             </div>
           </div>
@@ -201,14 +201,14 @@ export function HeroWatchStage({
       </div>
 
       <div
-        className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-hairline px-5 pt-5 md:flex-row md:items-center md:justify-between md:px-10 dark:border-obsidian-hairline ${
+        className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-hairline px-5 pt-5 md:flex-row md:items-center md:justify-between md:px-10 xl:px-12 dark:border-obsidian-hairline ${
           hasRevealed ? 'motion-safe:animate-llegada-sutil' : 'opacity-0'
         }`}
       >
         <div
           role="tablist"
           aria-label="Seleccionar novedad 2026"
-          className="grid grid-cols-3 gap-x-4 gap-y-3 sm:grid-cols-6 md:flex md:flex-wrap md:items-center md:gap-6"
+          className="grid grid-cols-3 gap-x-4 gap-y-3 sm:grid-cols-6 md:flex md:flex-wrap md:items-center md:gap-6 xl:gap-8"
         >
           {TIMEPIECES.map((piece) => {
             const isSelected = piece.id === activeWatch.id;
@@ -219,7 +219,7 @@ export function HeroWatchStage({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => onSelectWatch(piece.id)}
-                className={`border-b pb-1.5 text-left text-[0.875rem] transition-[color,border-color,opacity] duration-200 ease-[var(--ease-horology)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:focus-visible:ring-obsidian-ink ${isSelected
+                className={`border-b pb-1.5 text-left text-sm transition-[color,border-color,opacity] duration-200 ease-horology focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:focus-visible:ring-obsidian-ink ${isSelected
                   ? 'border-ink font-medium text-ink dark:border-obsidian-ink dark:text-obsidian-ink'
                   : 'border-transparent text-muted hover:text-ink dark:text-obsidian-muted dark:hover:text-obsidian-ink'
                   }`}

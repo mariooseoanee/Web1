@@ -105,7 +105,7 @@ export function Navbar({ theme, onToggleTheme, visible = true }: NavbarProps) {
         <div className="flex items-center justify-end gap-3">
           <a
             href="#boutique"
-            className="hidden text-[0.875rem] font-normal text-muted transition-[color] duration-200 hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink sm:inline-block dark:text-obsidian-muted dark:hover:text-obsidian-ink dark:focus-visible:ring-obsidian-ink"
+            className="hidden text-sm font-normal text-muted transition-[color] duration-200 hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink sm:inline-block dark:text-obsidian-muted dark:hover:text-obsidian-ink dark:focus-visible:ring-obsidian-ink"
           >
             Boutique
           </a>

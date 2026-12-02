@@ -196,9 +196,9 @@ export function ExplodedWatchCanvas() {
       id="despiece"
       ref={sectionRef}
       aria-label="Despiece mecánico Audemars Piguet"
-      className={`relative z-10 bg-[#d3dad8] ${reducedMotion ? 'min-h-[100svh]' : 'min-h-[340svh]'}`}
+      className={`relative z-10 bg-studio ${reducedMotion ? 'min-h-[100svh]' : 'min-h-[340svh]'}`}
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#d3dad8]">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-studio">
         <canvas
           ref={canvasRef}
           aria-hidden="true"
