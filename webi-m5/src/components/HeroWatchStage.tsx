@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { TIMEPIECES } from '../data/timepieces';
 
 interface HeroWatchStageProps {
@@ -8,15 +8,18 @@ interface HeroWatchStageProps {
 }
 
 const AUTO_ROTATE_MS = 7000;
-const TOP_SCROLL_THRESHOLD = 48;
 
 export function HeroWatchStage({
   activeWatchId,
   onSelectWatch,
   onRequestAppointment,
 }: HeroWatchStageProps) {
-  const [isAtTop, setIsAtTop] = useState(() =>
-    typeof window === 'undefined' ? true : window.scrollY <= TOP_SCROLL_THRESHOLD,
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isHeroActive, setIsHeroActive] = useState(false);
+  const [hasRevealed, setHasRevealed] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
   );
 
   const activeIndex = Math.max(
@@ -34,17 +37,30 @@ export function HeroWatchStage({
   );
 
   useEffect(() => {
-    const onScroll = () => {
-      setIsAtTop(window.scrollY <= TOP_SCROLL_THRESHOLD);
-    };
+    const section = sectionRef.current;
+    if (!section) {
+      return;
+    }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsHeroActive(entry.intersectionRatio >= 0.55);
+        if (entry.intersectionRatio >= 0.2) {
+          setHasRevealed(true);
+        } else if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight * 0.85) {
+          setHasRevealed(false);
+        }
+      },
+      { threshold: [0, 0.2, 0.55] },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || !isAtTop) {
+    if (reducedMotion || !isHeroActive) {
       return;
     }
 
@@ -53,7 +69,7 @@ export function HeroWatchStage({
     }, AUTO_ROTATE_MS);
 
     return () => window.clearInterval(timer);
-  }, [activeIndex, goToIndex, isAtTop]);
+  }, [activeIndex, goToIndex, isHeroActive]);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowRight') {
@@ -68,10 +84,11 @@ export function HeroWatchStage({
   return (
     <section
       id="inicio"
+      ref={sectionRef}
       aria-roledescription="carrusel"
       aria-label="Presentaciones Audemars Piguet 2026"
       onKeyDown={handleKeyDown}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-canvas pt-24 pb-8 text-ink md:pt-28 md:pb-10 dark:bg-obsidian dark:text-obsidian-ink"
+      className="relative z-20 flex min-h-[100svh] flex-col justify-between overflow-hidden bg-canvas pt-24 pb-8 text-ink motion-safe:-mt-[100svh] md:pt-28 md:pb-10 dark:bg-obsidian dark:text-obsidian-ink"
     >
       <div
         aria-hidden="true"
@@ -113,33 +130,45 @@ export function HeroWatchStage({
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-5 py-4 md:px-10">
-        <p className="motion-safe:animate-llegada mb-8 text-[0.875rem] font-normal text-muted md:mb-15 dark:text-obsidian-muted">
+        <p
+          className={`mb-8 text-[0.875rem] font-normal text-muted md:mb-15 dark:text-obsidian-muted ${
+            hasRevealed ? 'motion-safe:animate-llegada' : 'opacity-0'
+          }`}
+        >
           Presentamos las últimas novedades de 2026:
         </p>
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          <div
-            key={activeWatch.id}
-            className="motion-safe:animate-carrusel-texto order-2 flex flex-col items-start gap-5 lg:order-1 lg:col-span-5"
-          >
-            <h1 className="motion-safe:animate-llegada font-watch text-[clamp(1.9rem,3.1vw,2.95rem)] leading-[1.08] font-medium tracking-[-0.015em] text-ink lining-nums dark:text-obsidian-ink">
-              {activeWatch.name}
-            </h1>
+          <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-5">
+            <div
+              key={activeWatch.id}
+              className={`flex min-h-[21.5rem] flex-col items-start gap-5 lg:min-h-[24.5rem] ${
+                hasRevealed ? 'motion-safe:animate-carrusel-texto' : 'opacity-0'
+              }`}
+            >
+              <h1
+                className={`font-watch text-[clamp(1.9rem,3.1vw,2.95rem)] leading-[1.08] font-medium tracking-[-0.015em] text-ink lining-nums dark:text-obsidian-ink ${
+                  hasRevealed ? 'motion-safe:animate-llegada' : 'opacity-0'
+                }`}
+              >
+                {activeWatch.name}
+              </h1>
 
-            <div className="flex flex-col gap-1 tabular-nums">
-              <p className="text-[0.875rem] text-muted dark:text-obsidian-muted">
-                {activeWatch.reference}
-              </p>
-              <p className="text-[1rem] font-medium text-ink dark:text-obsidian-ink">
-                {activeWatch.availability}
+              <div className="flex flex-col gap-1 tabular-nums">
+                <p className="text-[0.875rem] text-muted dark:text-obsidian-muted">
+                  {activeWatch.reference}
+                </p>
+                <p className="text-[1rem] font-medium text-ink dark:text-obsidian-ink">
+                  {activeWatch.availability}
+                </p>
+              </div>
+
+              <p className="max-w-[44ch] text-[1rem] leading-relaxed text-muted dark:text-obsidian-muted">
+                {activeWatch.summary}
               </p>
             </div>
 
-            <p className="max-w-[44ch] text-[1rem] leading-relaxed text-muted dark:text-obsidian-muted">
-              {activeWatch.summary}
-            </p>
-
-            <div className="pt-1">
+            <div className={`pt-6 ${hasRevealed ? 'motion-safe:animate-llegada-sutil' : 'opacity-0'}`}>
               <button
                 type="button"
                 onClick={() => onRequestAppointment(activeWatch.id)}
@@ -150,10 +179,16 @@ export function HeroWatchStage({
             </div>
           </div>
 
-          <div className="motion-safe:animate-llegada-esfera order-1 flex items-center justify-center lg:order-2 lg:col-span-7 lg:-mt-8">
+          <div
+            className={`order-1 flex items-center justify-center lg:order-2 lg:col-span-7 lg:-mt-8 ${
+              hasRevealed ? 'motion-safe:animate-llegada-esfera' : 'opacity-0'
+            }`}
+          >
             <div
               key={activeWatch.id}
-              className="motion-safe:animate-carrusel-reloj flex items-center justify-center px-4 md:px-8"
+              className={`flex items-center justify-center px-4 md:px-8 ${
+                hasRevealed ? 'motion-safe:animate-carrusel-reloj' : 'opacity-0'
+              }`}
             >
               <img
                 src={activeWatch.image}
@@ -165,7 +200,11 @@ export function HeroWatchStage({
         </div>
       </div>
 
-      <div className="motion-safe:animate-llegada-sutil relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-hairline px-5 pt-5 md:flex-row md:items-center md:justify-between md:px-10 dark:border-obsidian-hairline">
+      <div
+        className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-hairline px-5 pt-5 md:flex-row md:items-center md:justify-between md:px-10 dark:border-obsidian-hairline ${
+          hasRevealed ? 'motion-safe:animate-llegada-sutil' : 'opacity-0'
+        }`}
+      >
         <div
           role="tablist"
           aria-label="Seleccionar novedad 2026"

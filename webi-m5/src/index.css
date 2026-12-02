@@ -27,18 +27,29 @@
   --color-accent-dark: #f4f4f2;
   --color-accent-dark-hover: #d8dcd9;
 
-  /* Escala tipográfica disciplinada */
   --text-heading: clamp(2rem, 3.3vw, 3rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
-  /* Curvas y animaciones de entrada (Bonus) */
+  /* animaciones de entrada */
   --ease-horology: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-llegada: llegada-ascenso 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-llegada-esfera: llegada-esfera 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
   --animate-llegada-sutil: llegada-ascenso 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
   --animate-carrusel-reloj: carrusel-reloj 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-carrusel-texto: carrusel-texto 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-despiece-llegada: despiece-llegada 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes despiece-llegada {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes llegada-ascenso {

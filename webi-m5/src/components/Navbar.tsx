@@ -4,6 +4,7 @@ import type { Theme } from '../hooks/useTheme';
 interface NavbarProps {
   theme: Theme;
   onToggleTheme: () => void;
+  visible?: boolean;
 }
 
 const NAV_LINKS = [
@@ -12,7 +13,7 @@ const NAV_LINKS = [
   { label: 'Manufactura', href: '#manufactura' },
 ];
 
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, visible = true }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -25,15 +26,17 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const hasSurface = scrolled || menuOpen;
+  const showMenu = menuOpen && visible;
+  const hasSurface = scrolled || showMenu;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-200 ease-[var(--ease-horology)] ${
-        hasSurface
+      aria-hidden={!visible}
+      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter,opacity,transform] duration-300 ease-[var(--ease-horology)] ${visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
+        } ${hasSurface
           ? 'border-b border-hairline bg-canvas/95 text-ink backdrop-blur-md dark:border-obsidian-hairline dark:bg-obsidian/95 dark:text-obsidian-ink'
           : 'border-b border-transparent bg-transparent text-ink dark:text-obsidian-ink'
-      }`}
+        }`}
     >
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-3 items-center px-5 md:h-20 md:px-10">
         <div className="flex items-center">
@@ -88,7 +91,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         <div className="flex justify-center">
           <a
             href="#inicio"
-            aria-label="Audemars Piguet, volver al inicio"
+            aria-label="Audemars Piguet, volver arriba"
             className="inline-flex items-center transition-[opacity] duration-200 hover:opacity-80 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:focus-visible:ring-obsidian-ink"
           >
             <img
@@ -149,7 +152,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
       </div>
 
-      {menuOpen && (
+      {showMenu && (
         <nav
           id="mobile-nav-panel"
           aria-label="Navegación móvil"
