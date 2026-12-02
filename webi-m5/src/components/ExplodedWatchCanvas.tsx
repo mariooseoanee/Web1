@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 
 const FRAME_COUNT = 114;
 const LERP_FACTOR = 0.2;
-const STUDIO_BG = '#eeeee9';
 
 function getFrameSrc(index: number): string {
   const clamped = Math.min(Math.max(Math.round(index), 0), FRAME_COUNT - 1);
@@ -46,6 +45,7 @@ function findNearestLoadedFrame(
 export function ExplodedWatchCanvas() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
   const framesRef = useRef<Array<HTMLImageElement | null>>(Array(FRAME_COUNT).fill(null));
   const targetFrameRef = useRef(0);
@@ -65,7 +65,7 @@ export function ExplodedWatchCanvas() {
       return;
     }
 
-    const context = canvas.getContext('2d', { alpha: false });
+    const context = canvas.getContext('2d');
     if (!context) {
       return;
     }
@@ -84,10 +84,9 @@ export function ExplodedWatchCanvas() {
       const iw = img.naturalWidth;
       const ih = img.naturalHeight;
 
-      if (cw >= ch) {
-        context.fillStyle = STUDIO_BG;
-        context.fillRect(0, 0, cw, ch);
+      context.clearRect(0, 0, cw, ch);
 
+      if (cw >= ch) {
         const scale = Math.max(cw / iw, ch / ih);
         const drawWidth = iw * scale;
         const drawHeight = ih * scale;
@@ -96,15 +95,6 @@ export function ExplodedWatchCanvas() {
 
         context.drawImage(img, dx, dy, drawWidth, drawHeight);
       } else {
-        const t = clamp01(frameIndex / (FRAME_COUNT - 1));
-        const rM = Math.round(238 + t * 2);
-        const gM = Math.round(238 + t * 2);
-        const bM = Math.round(233 + t * 2);
-        const studioTone = `rgb(${rM}, ${gM}, ${bM})`;
-
-        context.fillStyle = studioTone;
-        context.fillRect(0, 0, cw, ch);
-
         const scale = Math.min(cw / (iw * 0.52), ch / ih);
         const drawWidth = iw * scale;
         const drawHeight = ih * scale;
@@ -113,15 +103,18 @@ export function ExplodedWatchCanvas() {
 
         context.drawImage(img, dx, dy, drawWidth, drawHeight);
 
+        context.save();
+        context.globalCompositeOperation = 'destination-out';
+
         if (dy > 0) {
           const featherHeight = drawHeight * 0.25;
           const topMist = context.createLinearGradient(0, dy - 2, 0, dy + featherHeight);
-          topMist.addColorStop(0, `rgba(${rM}, ${gM}, ${bM}, 1)`);
-          topMist.addColorStop(0.16, `rgba(${rM}, ${gM}, ${bM}, 0.98)`);
-          topMist.addColorStop(0.36, `rgba(${rM}, ${gM}, ${bM}, 0.78)`);
-          topMist.addColorStop(0.6, `rgba(${rM}, ${gM}, ${bM}, 0.38)`);
-          topMist.addColorStop(0.82, `rgba(${rM}, ${gM}, ${bM}, 0.1)`);
-          topMist.addColorStop(1, `rgba(${rM}, ${gM}, ${bM}, 0)`);
+          topMist.addColorStop(0, 'rgba(0, 0, 0, 1)');
+          topMist.addColorStop(0.16, 'rgba(0, 0, 0, 0.98)');
+          topMist.addColorStop(0.36, 'rgba(0, 0, 0, 0.78)');
+          topMist.addColorStop(0.6, 'rgba(0, 0, 0, 0.38)');
+          topMist.addColorStop(0.82, 'rgba(0, 0, 0, 0.1)');
+          topMist.addColorStop(1, 'rgba(0, 0, 0, 0)');
           context.fillStyle = topMist;
           context.fillRect(0, dy - 2, cw, featherHeight + 2);
         }
@@ -135,14 +128,16 @@ export function ExplodedWatchCanvas() {
             0,
             bottomEdge + 2,
           );
-          bottomMist.addColorStop(0, `rgba(${rM}, ${gM}, ${bM}, 0)`);
-          bottomMist.addColorStop(0.35, `rgba(${rM}, ${gM}, ${bM}, 0.22)`);
-          bottomMist.addColorStop(0.72, `rgba(${rM}, ${gM}, ${bM}, 0.78)`);
-          bottomMist.addColorStop(0.92, `rgba(${rM}, ${gM}, ${bM}, 0.98)`);
-          bottomMist.addColorStop(1, `rgba(${rM}, ${gM}, ${bM}, 1)`);
+          bottomMist.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          bottomMist.addColorStop(0.35, 'rgba(0, 0, 0, 0.22)');
+          bottomMist.addColorStop(0.72, 'rgba(0, 0, 0, 0.78)');
+          bottomMist.addColorStop(0.92, 'rgba(0, 0, 0, 0.98)');
+          bottomMist.addColorStop(1, 'rgba(0, 0, 0, 1)');
           context.fillStyle = bottomMist;
           context.fillRect(0, bottomEdge - bottomFeather, cw, bottomFeather + 2);
         }
+
+        context.restore();
       }
 
       lastDrawnFrameRef.current = frameIndex;
@@ -195,6 +190,10 @@ export function ExplodedWatchCanvas() {
 
       targetFrameRef.current = explodeProgress * (FRAME_COUNT - 1);
       scheduleTick();
+
+      if (backdropRef.current) {
+        backdropRef.current.style.transform = `scale(${(1 + explodeProgress * 0.06).toFixed(4)})`;
+      }
 
       const exitProgress = clamp01((scrolled - explodeSpan) / Math.max(window.innerHeight, 1));
       if (veilRef.current) {
@@ -249,14 +248,25 @@ export function ExplodedWatchCanvas() {
       className={`relative z-10 bg-studio ${reducedMotion ? 'min-h-svh' : 'min-h-[340svh]'}`}
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden bg-studio">
+        <div
+          ref={backdropRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 hidden items-center justify-center px-6 will-change-transform md:flex lg:px-10"
+        >
+          <img
+            src="/images/ap-wordmark-backdrop.webp"
+            alt=""
+            className="motion-safe:animate-llegada w-full max-w-[92vw] object-contain opacity-95 select-none xl:max-w-[1480px]"
+          />
+        </div>
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="motion-safe:animate-despiece-llegada block h-full w-full will-change-transform"
+          className="motion-safe:animate-despiece-llegada relative z-10 block h-full w-full will-change-transform"
         />
         <div
           aria-hidden="true"
-          className="motion-safe:animate-llegada-sutil pointer-events-none absolute inset-x-0 top-0 hidden h-[38svh] flex-col items-center justify-center px-6 pt-8 text-center max-md:portrait:flex"
+          className="motion-safe:animate-llegada-sutil pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-[38svh] flex-col items-center justify-center px-6 pt-8 text-center max-md:portrait:flex"
         >
           <img
             src="/images/Audemars_Piguet_logo-700x193.webp"
@@ -275,7 +285,7 @@ export function ExplodedWatchCanvas() {
           ref={veilRef}
           aria-hidden="true"
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 bg-canvas dark:bg-obsidian"
+          className="pointer-events-none absolute inset-0 z-30 bg-canvas dark:bg-obsidian"
         />
       </div>
     </section>
