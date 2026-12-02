@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const FRAME_COUNT = 120;
 const LERP_FACTOR = 0.2;
-const STUDIO_BG = '#d3dad8';
+const STUDIO_BG = '#e7e8e7';
 
 function getFrameSrc(index: number): string {
   const clamped = Math.min(Math.max(Math.round(index), 0), FRAME_COUNT - 1);
@@ -46,6 +46,7 @@ function findNearestLoadedFrame(
 export function ExplodedWatchCanvas() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
   const framesRef = useRef<Array<HTMLImageElement | null>>(Array(FRAME_COUNT).fill(null));
   const targetFrameRef = useRef(0);
@@ -81,20 +82,52 @@ export function ExplodedWatchCanvas() {
         return;
       }
 
-      context.fillStyle = STUDIO_BG;
-      context.fillRect(0, 0, cw, ch);
-
       const iw = img.naturalWidth;
       const ih = img.naturalHeight;
-      const scale =
-        cw >= ch ? Math.max(cw / iw, ch / ih) : Math.min(cw / (iw * 0.62), ch / ih);
 
-      const drawWidth = iw * scale;
-      const drawHeight = ih * scale;
-      const dx = (cw - drawWidth) / 2;
-      const dy = (ch - drawHeight) / 2;
+      if (cw >= ch) {
+        context.fillStyle = STUDIO_BG;
+        context.fillRect(0, 0, cw, ch);
 
-      context.drawImage(img, dx, dy, drawWidth, drawHeight);
+        const scale = Math.max(cw / iw, ch / ih);
+        const drawWidth = iw * scale;
+        const drawHeight = ih * scale;
+        const dx = (cw - drawWidth) / 2;
+        const dy = (ch - drawHeight) / 2;
+
+        context.drawImage(img, dx, dy, drawWidth, drawHeight);
+      } else {
+        const t = clamp01(frameIndex / (FRAME_COUNT - 1));
+        const edgeLuma = Math.round(232 - t * 8);
+        const centerLuma = Math.round(239 - t * 8);
+        const edgeColor = `rgb(${edgeLuma}, ${edgeLuma}, ${edgeLuma})`;
+        const centerColor = `rgb(${centerLuma}, ${centerLuma}, ${centerLuma})`;
+
+        const studioGradient = context.createLinearGradient(0, 0, cw, 0);
+        studioGradient.addColorStop(0, edgeColor);
+        studioGradient.addColorStop(0.5, centerColor);
+        studioGradient.addColorStop(1, edgeColor);
+        context.fillStyle = studioGradient;
+        context.fillRect(0, 0, cw, ch);
+
+        const scale = Math.min(cw / (iw * 0.54), ch / ih);
+        const drawWidth = iw * scale;
+        const drawHeight = ih * scale;
+        const dx = (cw - drawWidth) / 2;
+        const dy = ch - drawHeight;
+
+        context.drawImage(img, dx, dy, drawWidth, drawHeight);
+
+        if (dy > 0) {
+          const blendLuma = Math.round((edgeLuma + centerLuma) / 2);
+          const seamBlend = context.createLinearGradient(0, dy - 1, 0, dy + 4);
+          seamBlend.addColorStop(0, `rgba(${blendLuma}, ${blendLuma}, ${blendLuma}, 0.65)`);
+          seamBlend.addColorStop(1, `rgba(${blendLuma}, ${blendLuma}, ${blendLuma}, 0)`);
+          context.fillStyle = seamBlend;
+          context.fillRect(0, dy - 1, cw, 5);
+        }
+      }
+
       lastDrawnFrameRef.current = frameIndex;
     };
 
@@ -145,6 +178,12 @@ export function ExplodedWatchCanvas() {
 
       targetFrameRef.current = explodeProgress * (FRAME_COUNT - 1);
       scheduleTick();
+
+      const headerOpacity = clamp01(1 - explodeProgress / 0.28);
+      if (headerRef.current) {
+        headerRef.current.style.opacity = headerOpacity.toFixed(3);
+        headerRef.current.style.transform = `translateY(${((headerOpacity - 1) * 14).toFixed(1)}px)`;
+      }
 
       const exitProgress = clamp01((scrolled - explodeSpan) / Math.max(window.innerHeight, 1));
       if (veilRef.current) {
@@ -204,6 +243,24 @@ export function ExplodedWatchCanvas() {
           aria-hidden="true"
           className="motion-safe:animate-despiece-llegada block h-full w-full will-change-transform"
         />
+        <div
+          ref={headerRef}
+          aria-hidden="true"
+          className="motion-safe:animate-llegada-sutil pointer-events-none absolute inset-x-0 top-0 hidden h-[44svh] flex-col items-center justify-center px-6 pt-8 text-center will-change-transform max-md:portrait:flex"
+        >
+          <img
+            src="/images/Audemars_Piguet_logo-700x193.webp"
+            alt=""
+            className="h-7 w-auto brightness-0"
+          />
+          <p className="mt-4 text-xs font-medium tracking-widest text-ink/70 uppercase">
+            Le Brassus · 2026
+          </p>
+          <div className="mt-6 flex flex-col items-center gap-2 text-xs tracking-widest text-ink/55 uppercase">
+            <span>Desliza para descubrir</span>
+            <span className="h-6 w-px bg-ink/30" />
+          </div>
+        </div>
         <div
           ref={veilRef}
           aria-hidden="true"

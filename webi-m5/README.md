@@ -1,5 +1,4 @@
-# Audemars Piguet · Presentaciones 2026
-Misión M5 · Pixel Perfect — Web Development I.
+# Landing Page para nueva colección de Audemars Piguet
 
 Consiste en maquetar una landing page editorial de las novedades 2026 de Audemars Piguet en react + typescript con tailwind css v4 (configuración CSS-first con @import "tailwindcss" y @theme, sin tailwind.config.js).
 Esta landing es responsive de móvil (360px) a tablet (768px) y escritorio (1280px) y con modo claro/oscuro (dark).

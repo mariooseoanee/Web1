@@ -32,7 +32,7 @@ export function Navbar({ theme, onToggleTheme, visible = true }: NavbarProps) {
   return (
     <header
       aria-hidden={!visible}
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter,opacity,transform] duration-300 ease-[var(--ease-horology)] ${visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
+      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter,opacity,transform] duration-300 ease-horology ${visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
         } ${hasSurface
           ? 'border-b border-hairline bg-canvas/95 text-ink backdrop-blur-md dark:border-obsidian-hairline dark:bg-obsidian/95 dark:text-obsidian-ink'
           : 'border-b border-transparent bg-transparent text-ink dark:text-obsidian-ink'
@@ -58,7 +58,7 @@ export function Navbar({ theme, onToggleTheme, visible = true }: NavbarProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-panel"
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="inline-flex size-11 items-center justify-center text-ink transition-[opacity] duration-200 hover:opacity-70 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink lg:hidden dark:text-obsidian-ink dark:focus-visible:ring-obsidian-ink"
+            className="inline-flex size-11 items-center justify-center text-ink transition-opacity duration-200 hover:opacity-70 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink lg:hidden dark:text-obsidian-ink dark:focus-visible:ring-obsidian-ink"
           >
             {menuOpen ? (
               <svg
@@ -92,7 +92,7 @@ export function Navbar({ theme, onToggleTheme, visible = true }: NavbarProps) {
           <a
             href="#inicio"
             aria-label="Audemars Piguet, volver arriba"
-            className="inline-flex items-center transition-[opacity] duration-200 hover:opacity-80 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:focus-visible:ring-obsidian-ink"
+            className="inline-flex items-center transition-opacity duration-200 hover:opacity-80 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ink dark:focus-visible:ring-obsidian-ink"
           >
             <img
               src="/images/Audemars_Piguet_logo-700x193.webp"
@@ -164,7 +164,7 @@ export function Navbar({ theme, onToggleTheme, visible = true }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-1.5 text-[1rem] font-normal text-ink transition-[color] duration-200 hover:text-muted dark:text-obsidian-ink dark:hover:text-obsidian-muted"
+                className="py-1.5 text-body font-normal text-ink transition-[color] duration-200 hover:text-muted dark:text-obsidian-ink dark:hover:text-obsidian-muted"
               >
                 {link.label}
               </a>
