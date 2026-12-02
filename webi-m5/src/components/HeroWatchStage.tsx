@@ -88,11 +88,11 @@ export function HeroWatchStage({
       aria-roledescription="carrusel"
       aria-label="Presentaciones Audemars Piguet 2026"
       onKeyDown={handleKeyDown}
-      className="relative z-20 flex min-h-[100svh] flex-col justify-between overflow-hidden bg-canvas pt-24 pb-8 text-ink motion-safe:-mt-[100svh] md:pt-28 md:pb-10 dark:bg-obsidian dark:text-obsidian-ink"
+      className="relative z-20 flex min-h-svh flex-col justify-between overflow-hidden bg-canvas pt-24 pb-8 text-ink motion-safe:mt-[-100svh] md:pt-28 md:pb-10 dark:bg-obsidian dark:text-obsidian-ink"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 text-ink/[0.13] dark:text-obsidian-ink/[0.13]"
+        className="pointer-events-none absolute inset-0 text-ink/13 dark:text-obsidian-ink/13"
       >
         <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -126,14 +126,13 @@ export function HeroWatchStage({
           <rect width="100%" height="100%" fill="url(#grande-tapisserie)" />
         </svg>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_38%_at_50%_30%,transparent_0%,var(--color-canvas)_78%)] lg:bg-[radial-gradient(circle_at_64%_48%,transparent_0%,transparent_10%,var(--color-canvas)_46%)] dark:bg-[radial-gradient(ellipse_62%_38%_at_50%_30%,transparent_0%,var(--color-obsidian)_78%)] dark:lg:bg-[radial-gradient(circle_at_64%_48%,transparent_0%,transparent_10%,var(--color-obsidian)_46%)]" />
-        <div className="absolute inset-y-0 left-0 hidden w-[48%] bg-gradient-to-r from-canvas via-canvas/85 to-transparent lg:block dark:from-obsidian dark:via-obsidian/85" />
+        <div className="absolute inset-y-0 left-0 hidden w-[48%] bg-linear-to-r from-canvas via-canvas/85 to-transparent lg:block dark:from-obsidian dark:via-obsidian/85" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-5 py-4 md:px-10 xl:px-12">
         <p
-          className={`mb-8 text-sm font-normal text-muted md:mb-15 dark:text-obsidian-muted ${
-            hasRevealed ? 'motion-safe:animate-llegada' : 'opacity-0'
-          }`}
+          className={`mb-8 text-sm font-normal text-muted md:mb-15 dark:text-obsidian-muted ${hasRevealed ? 'motion-safe:animate-llegada' : 'opacity-0'
+            }`}
         >
           Presentamos las últimas novedades de 2026:
         </p>
@@ -142,14 +141,12 @@ export function HeroWatchStage({
           <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-5">
             <div
               key={activeWatch.id}
-              className={`flex min-h-[21.5rem] flex-col items-start gap-5 lg:min-h-[24.5rem] ${
-                hasRevealed ? 'motion-safe:animate-carrusel-texto' : 'opacity-0'
-              }`}
+              className={`flex min-h-86 flex-col items-start gap-5 lg:min-h-96 ${hasRevealed ? 'motion-safe:animate-carrusel-texto' : 'opacity-0'
+                }`}
             >
               <h1
-                className={`font-watch text-[clamp(1.9rem,3.1vw,2.95rem)] leading-[1.08] font-medium tracking-[-0.015em] text-ink lining-nums dark:text-obsidian-ink ${
-                  hasRevealed ? 'motion-safe:animate-llegada' : 'opacity-0'
-                }`}
+                className={`font-watch text-[clamp(1.9rem,3.1vw,2.95rem)] leading-[1.08] font-medium tracking-[-0.015em] text-ink lining-nums dark:text-obsidian-ink ${hasRevealed ? 'motion-safe:animate-llegada' : 'opacity-0'
+                  }`}
               >
                 {activeWatch.name}
               </h1>
@@ -180,15 +177,13 @@ export function HeroWatchStage({
           </div>
 
           <div
-            className={`order-1 flex items-center justify-center lg:order-2 lg:col-span-7 lg:-mt-8 ${
-              hasRevealed ? 'motion-safe:animate-llegada-esfera' : 'opacity-0'
-            }`}
+            className={`order-1 flex items-center justify-center lg:order-2 lg:col-span-7 lg:-mt-8 ${hasRevealed ? 'motion-safe:animate-llegada-esfera' : 'opacity-0'
+              }`}
           >
             <div
               key={activeWatch.id}
-              className={`flex items-center justify-center px-4 md:px-8 ${
-                hasRevealed ? 'motion-safe:animate-carrusel-reloj' : 'opacity-0'
-              }`}
+              className={`flex items-center justify-center px-4 md:px-8 ${hasRevealed ? 'motion-safe:animate-carrusel-reloj' : 'opacity-0'
+                }`}
             >
               <img
                 src={activeWatch.image}
@@ -201,9 +196,8 @@ export function HeroWatchStage({
       </div>
 
       <div
-        className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-hairline px-5 pt-5 md:flex-row md:items-center md:justify-between md:px-10 xl:px-12 dark:border-obsidian-hairline ${
-          hasRevealed ? 'motion-safe:animate-llegada-sutil' : 'opacity-0'
-        }`}
+        className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-hairline px-5 pt-5 md:flex-row md:items-center md:justify-between md:px-10 xl:px-12 dark:border-obsidian-hairline ${hasRevealed ? 'motion-safe:animate-llegada-sutil' : 'opacity-0'
+          }`}
       >
         <div
           role="tablist"
