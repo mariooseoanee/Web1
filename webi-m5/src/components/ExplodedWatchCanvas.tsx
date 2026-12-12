@@ -256,7 +256,7 @@ export function ExplodedWatchCanvas() {
           <img
             src="/images/ap-wordmark-backdrop.webp"
             alt=""
-            className="motion-safe:animate-llegada w-full max-w-[92vw] object-contain opacity-95 select-none xl:max-w-[1480px]"
+            className="motion-safe:animate-llegada w-full max-w-[92vw] object-contain opacity-95 select-none xl:max-w-370"
           />
         </div>
         <canvas

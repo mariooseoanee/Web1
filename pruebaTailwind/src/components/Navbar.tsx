@@ -74,7 +74,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 : 'Cambiar a edición oscura Stealth Black'
             }
             onClick={onToggleTheme}
-            className="group inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-studio-line bg-studio-panel px-2.5 py-1.5 text-xs font-medium text-studio-ink transition-colors duration-150 hover:border-studio-ink dark:border-stealth-line dark:bg-stealth-panel dark:text-stealth-ink dark:hover:border-stealth-ink"
+            className="group inline-flex cursor-pointer items-center gap-2 rounded-xs border border-studio-line bg-studio-panel px-2.5 py-1.5 text-xs font-medium text-studio-ink transition-colors duration-150 hover:border-studio-ink dark:border-stealth-line dark:bg-stealth-panel dark:text-stealth-ink dark:hover:border-stealth-ink"
           >
             <span className="font-mono text-[11px] uppercase tracking-wider sm:hidden">
               {isDark ? 'Stealth' : 'Silver'}
@@ -87,11 +87,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               className="relative inline-flex h-4 w-8 items-center rounded-[1px] border border-studio-line bg-studio-surface p-0.5 dark:border-stealth-line dark:bg-stealth-surface"
             >
               <span
-                className={`h-2.5 w-3 rounded-[1px] transition-transform duration-200 ${
-                  isDark
+                className={`h-2.5 w-3 rounded-[1px] transition-transform duration-200 ${isDark
                     ? 'translate-x-3.5 bg-stealth-signal'
                     : 'translate-x-0 bg-studio-ink'
-                }`}
+                  }`}
               />
             </span>
           </button>
