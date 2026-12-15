@@ -40,38 +40,26 @@ export default async function EquiposListadoPage({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="text-4xl font-bold tracking-[-0.03em] text-studio-ink dark:text-stealth-ink">
-            Equipos de referencia
-          </h1>
-          <p className="mt-1.5 text-sm text-studio-muted dark:text-stealth-muted">
-            Cuatro equipos calibrados listos para montar o adaptar.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-          <Link
-            href="/equipos?simularError=1"
-            className="rounded-[2px] border border-studio-line px-3 py-1.5 text-studio-muted transition-colors duration-150 hover:border-red-600 hover:text-red-600 dark:border-stealth-line dark:text-stealth-muted dark:hover:border-red-400 dark:hover:text-red-400"
-          >
-            Probar error.tsx
-          </Link>
-        </div>
+      <div>
+        <h1 className="text-4xl font-bold tracking-[-0.03em] text-studio-ink dark:text-stealth-ink">
+          Equipos de referencia
+        </h1>
+        <p className="mt-1.5 text-sm text-studio-muted dark:text-stealth-muted">
+          Cuatro equipos calibrados listos para montar o adaptar.
+        </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 rounded-[2px] border border-studio-line bg-studio-panel p-4 font-mono text-xs dark:border-stealth-line dark:bg-stealth-panel">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xs border border-studio-line bg-studio-panel p-4 font-mono text-xs dark:border-stealth-line dark:bg-stealth-panel">
         {CATEGORIES.map((cat) => {
           const active = categoria === cat.id;
           return (
             <Link
               key={cat.id}
               href={buildHref(cat.id)}
-              className={`rounded-[2px] border px-3 py-1.5 transition-colors duration-150 ${
-                active
-                  ? 'border-signal bg-signal text-white dark:border-stealth-signal dark:bg-stealth-signal'
-                  : 'border-studio-line bg-studio-bg text-studio-ink hover:border-studio-ink dark:border-stealth-line dark:bg-stealth-bg dark:text-stealth-ink dark:hover:border-stealth-ink'
-              }`}
+              className={`rounded-xs border px-3 py-1.5 transition-colors duration-150 ${active
+                ? 'border-signal bg-signal text-white dark:border-stealth-signal dark:bg-stealth-signal'
+                : 'border-studio-line bg-studio-bg text-studio-ink hover:border-studio-ink dark:border-stealth-line dark:bg-stealth-bg dark:text-stealth-ink dark:hover:border-stealth-ink'
+                }`}
             >
               {cat.label}
             </Link>
@@ -80,7 +68,7 @@ export default async function EquiposListadoPage({
       </div>
 
       {equipos.length === 0 ? (
-        <div className="rounded-[2px] border border-studio-line bg-studio-panel p-8 text-center dark:border-stealth-line dark:bg-stealth-panel">
+        <div className="rounded-xs border border-studio-line bg-studio-panel p-8 text-center dark:border-stealth-line dark:bg-stealth-panel">
           <p className="text-sm text-studio-muted dark:text-stealth-muted">
             No hay equipos en esta categoría.
           </p>
@@ -101,7 +89,7 @@ export default async function EquiposListadoPage({
 
       <Suspense
         fallback={
-          <div className="h-20 animate-pulse rounded-[2px] border border-studio-line bg-studio-panel p-5 dark:border-stealth-line dark:bg-stealth-panel" />
+          <div className="h-20 animate-pulse rounded-xs border border-studio-line bg-studio-panel p-5 dark:border-stealth-line dark:bg-stealth-panel" />
         }
       >
         <WorkshopTelemetry />

@@ -121,12 +121,12 @@ export function SavedBuildsControls({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-[2px] border border-studio-line bg-studio-panel p-4 lg:flex-row lg:items-center lg:justify-between dark:border-stealth-line dark:bg-stealth-panel">
+      <div className="flex flex-col gap-3 rounded-xs border border-studio-line bg-studio-panel p-4 lg:flex-row lg:items-center lg:justify-between dark:border-stealth-line dark:bg-stealth-panel">
         <div className="flex flex-wrap items-center gap-3">
           <div
             role="group"
             aria-label="Ordenar montajes de la comunidad"
-            className="inline-flex flex-wrap gap-1 rounded-[2px] border border-studio-line bg-studio-surface p-1 dark:border-stealth-line dark:bg-stealth-surface"
+            className="inline-flex flex-wrap gap-1 rounded-xs border border-studio-line bg-studio-surface p-1 dark:border-stealth-line dark:bg-stealth-surface"
           >
             {(
               [
@@ -141,9 +141,9 @@ export function SavedBuildsControls({
                   type="button"
                   aria-pressed={active}
                   onClick={() => void handleSortChange(option.id)}
-                  className={`cursor-pointer rounded-[2px] px-3 py-1.5 font-mono text-xs transition-colors duration-150 ${active
-                      ? 'bg-studio-panel font-semibold text-studio-ink dark:bg-stealth-panel dark:text-stealth-ink'
-                      : 'text-studio-muted hover:text-studio-ink dark:text-stealth-muted dark:hover:text-stealth-ink'
+                  className={`cursor-pointer rounded-xs px-3 py-1.5 font-mono text-xs transition-colors duration-150 ${active
+                    ? 'bg-studio-panel font-semibold text-studio-ink dark:bg-stealth-panel dark:text-stealth-ink'
+                    : 'text-studio-muted hover:text-studio-ink dark:text-stealth-muted dark:hover:text-stealth-ink'
                     }`}
                 >
                   {option.label}
@@ -155,7 +155,7 @@ export function SavedBuildsControls({
           <div
             role="group"
             aria-label="Filtrar por valoración mínima"
-            className="inline-flex gap-1 rounded-[2px] border border-studio-line bg-studio-surface p-1 dark:border-stealth-line dark:bg-stealth-surface"
+            className="inline-flex gap-1 rounded-xs border border-studio-line bg-studio-surface p-1 dark:border-stealth-line dark:bg-stealth-surface"
           >
             {(
               [
@@ -171,9 +171,9 @@ export function SavedBuildsControls({
                   type="button"
                   aria-pressed={active}
                   onClick={() => void handleMinStarsChange(option.id)}
-                  className={`cursor-pointer rounded-[2px] px-2.5 py-1.5 font-mono text-xs transition-colors duration-150 ${active
-                      ? 'bg-studio-panel font-semibold text-studio-ink dark:bg-stealth-panel dark:text-stealth-ink'
-                      : 'text-studio-muted hover:text-studio-ink dark:text-stealth-muted dark:hover:text-stealth-ink'
+                  className={`cursor-pointer rounded-xs px-2.5 py-1.5 font-mono text-xs transition-colors duration-150 ${active
+                    ? 'bg-studio-panel font-semibold text-studio-ink dark:bg-stealth-panel dark:text-stealth-ink'
+                    : 'text-studio-muted hover:text-studio-ink dark:text-stealth-muted dark:hover:text-stealth-ink'
                     }`}
                 >
                   {option.label}
@@ -199,12 +199,12 @@ export function SavedBuildsControls({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar montaje o autor..."
-            className="w-full rounded-[2px] border border-studio-line bg-studio-bg px-3 py-1.5 text-sm text-studio-ink placeholder:text-studio-muted/70 focus:border-signal focus:outline-none dark:border-stealth-line dark:bg-stealth-bg dark:text-stealth-ink dark:placeholder:text-stealth-muted/70 dark:focus:border-stealth-signal"
+            className="w-full rounded-xs border border-studio-line bg-studio-bg px-3 py-1.5 text-sm text-studio-ink placeholder:text-studio-muted/70 focus:border-signal focus:outline-none dark:border-stealth-line dark:bg-stealth-bg dark:text-stealth-ink dark:placeholder:text-stealth-muted/70 dark:focus:border-stealth-signal"
           />
           <button
             type="submit"
             disabled={loadingList}
-            className="cursor-pointer rounded-[2px] border border-studio-ink bg-transparent px-3 py-1.5 font-mono text-xs font-medium text-studio-ink transition-colors duration-150 hover:bg-studio-ink hover:text-studio-bg disabled:opacity-60 dark:border-stealth-ink dark:text-stealth-ink dark:hover:bg-stealth-ink dark:hover:text-stealth-bg"
+            className="cursor-pointer rounded-xs border border-studio-ink bg-transparent px-3 py-1.5 font-mono text-xs font-medium text-studio-ink transition-colors duration-150 hover:bg-studio-ink hover:text-studio-bg disabled:opacity-60 dark:border-stealth-ink dark:text-stealth-ink dark:hover:bg-stealth-ink dark:hover:text-stealth-bg"
           >
             {loadingList ? 'Buscando…' : 'Filtrar'}
           </button>
@@ -214,20 +214,20 @@ export function SavedBuildsControls({
       {errorMsg && (
         <p
           role="alert"
-          className="rounded-[2px] border border-red-600/50 bg-red-600/10 px-4 py-3 font-mono text-xs text-red-700 dark:border-red-500/50 dark:bg-red-500/10 dark:text-red-300"
+          className="rounded-xs border border-red-600/50 bg-red-600/10 px-4 py-3 font-mono text-xs text-red-700 dark:border-red-500/50 dark:bg-red-500/10 dark:text-red-300"
         >
           {errorMsg}
         </p>
       )}
 
       {builds.length === 0 ? (
-        <div className="rounded-[2px] border border-studio-line bg-studio-panel p-8 text-center dark:border-stealth-line dark:bg-stealth-panel">
+        <div className="rounded-xs border border-studio-line bg-studio-panel p-8 text-center dark:border-stealth-line dark:bg-stealth-panel">
           <p className="text-sm text-studio-muted dark:text-stealth-muted">
             No hay montajes de la comunidad que coincidan con el filtro actual.
           </p>
           <Link
             href="/"
-            className="mt-4 inline-block rounded-[2px] bg-signal px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors duration-150 hover:bg-signal-hover dark:bg-stealth-signal dark:hover:bg-stealth-signal-hover"
+            className="mt-4 inline-block rounded-xs bg-signal px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors duration-150 hover:bg-signal-hover dark:bg-stealth-signal dark:hover:bg-stealth-signal-hover"
           >
             Publicar primer montaje
           </Link>
@@ -245,9 +245,9 @@ export function SavedBuildsControls({
             return (
               <article
                 key={build.id}
-                className={`flex flex-col justify-between rounded-[2px] border p-5 ${isTop
-                    ? 'border-amber border-t-2 border-t-amber bg-studio-panel dark:border-stealth-amber dark:border-t-stealth-amber dark:bg-stealth-panel'
-                    : 'border-studio-line border-t-2 border-t-cobalt/65 bg-studio-panel dark:border-stealth-line dark:border-t-stealth-cobalt/65 dark:bg-stealth-panel'
+                className={`flex flex-col justify-between rounded-xs border p-5 ${isTop
+                  ? 'border-amber border-t-2 border-t-amber bg-studio-panel dark:border-stealth-amber dark:border-t-stealth-amber dark:bg-stealth-panel'
+                  : 'border-studio-line border-t-2 border-t-cobalt/65 bg-studio-panel dark:border-stealth-line dark:border-t-stealth-cobalt/65 dark:bg-stealth-panel'
                   }`}
               >
                 <div>
@@ -292,7 +292,7 @@ export function SavedBuildsControls({
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-studio-line pt-3.5 dark:border-stealth-line">
                   <Link
                     href={`/montajes/${build.id}`}
-                    className="rounded-[2px] border border-studio-ink bg-transparent px-3.5 py-1.5 font-mono text-xs font-semibold text-studio-ink transition-colors duration-150 hover:bg-studio-ink hover:text-studio-bg dark:border-stealth-ink dark:text-stealth-ink dark:hover:bg-stealth-ink dark:hover:text-stealth-bg"
+                    className="rounded-xs border border-studio-ink bg-transparent px-3.5 py-1.5 font-mono text-xs font-semibold text-studio-ink transition-colors duration-150 hover:bg-studio-ink hover:text-studio-bg dark:border-stealth-ink dark:text-stealth-ink dark:hover:bg-stealth-ink dark:hover:text-stealth-bg"
                   >
                     Ver ficha
                   </Link>
@@ -302,7 +302,7 @@ export function SavedBuildsControls({
                     disabled={isBusy}
                     aria-label={`Eliminar ${build.name}`}
                     onClick={() => void handleDelete(build.id)}
-                    className="cursor-pointer rounded-[2px] border border-studio-line px-2.5 py-1.5 font-mono text-xs text-studio-muted transition-colors duration-150 hover:border-red-600 hover:text-red-600 disabled:opacity-50 dark:border-stealth-line dark:text-stealth-muted dark:hover:border-red-400 dark:hover:text-red-400"
+                    className="cursor-pointer rounded-xs border border-studio-line px-2.5 py-1.5 font-mono text-xs text-studio-muted transition-colors duration-150 hover:border-red-600 hover:text-red-600 disabled:opacity-50 dark:border-stealth-line dark:text-stealth-muted dark:hover:border-red-400 dark:hover:text-red-400"
                   >
                     Eliminar
                   </button>

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { SavedBuildsControls } from '@/components/SavedBuildsControls';
 import { formatEuro } from '@/lib/chassisData';
 import { getWorkshopSummary, listSavedBuilds } from '@/lib/workshopStore';
@@ -29,26 +28,17 @@ export default async function MontajesListadoPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-4xl font-bold tracking-[-0.03em] text-studio-ink dark:text-stealth-ink">
-            Mejores montajes
-          </h1>
-          <p className="mt-1.5 text-sm text-studio-muted dark:text-stealth-muted">
-            Vota con estrellas los mejores equipos publicados por la comunidad.
-          </p>
-        </div>
-
-        <Link
-          href="/montajes?simularError=1"
-          className="self-start rounded-[2px] border border-studio-line px-3 py-1.5 font-mono text-xs text-studio-muted transition-colors duration-150 hover:border-red-600 hover:text-red-600 dark:border-stealth-line dark:text-stealth-muted dark:hover:border-red-400 dark:hover:text-red-400"
-        >
-          Probar error.tsx
-        </Link>
+      <div>
+        <h1 className="text-4xl font-bold tracking-[-0.03em] text-studio-ink dark:text-stealth-ink">
+          Mejores montajes
+        </h1>
+        <p className="mt-1.5 text-sm text-studio-muted dark:text-stealth-muted">
+          Vota con estrellas los mejores equipos publicados por la comunidad.
+        </p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-[2px] border border-studio-line border-t-2 border-t-cobalt bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-cobalt dark:bg-stealth-panel">
+        <div className="rounded-xs border border-studio-line border-t-2 border-t-cobalt bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-cobalt dark:bg-stealth-panel">
           <div className="font-mono text-[11px] text-studio-muted dark:text-stealth-muted">
             MONTAJES PUBLICADOS
           </div>
@@ -56,7 +46,7 @@ export default async function MontajesListadoPage({
             {summary.total}
           </div>
         </div>
-        <div className="rounded-[2px] border border-studio-line border-t-2 border-t-signal bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-signal dark:bg-stealth-panel">
+        <div className="rounded-xs border border-studio-line border-t-2 border-t-signal bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-signal dark:bg-stealth-panel">
           <div className="font-mono text-[11px] text-studio-muted dark:text-stealth-muted">
             VOTOS TOTALES
           </div>
@@ -64,7 +54,7 @@ export default async function MontajesListadoPage({
             {summary.totalVotes}
           </div>
         </div>
-        <div className="rounded-[2px] border border-studio-line border-t-2 border-t-amber bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-amber dark:bg-stealth-panel">
+        <div className="rounded-xs border border-studio-line border-t-2 border-t-amber bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-amber dark:bg-stealth-panel">
           <div className="font-mono text-[11px] text-studio-muted dark:text-stealth-muted">
             MEDIA COMUNIDAD
           </div>
@@ -74,7 +64,7 @@ export default async function MontajesListadoPage({
               : '—'}
           </div>
         </div>
-        <div className="rounded-[2px] border border-studio-line border-t-2 border-t-mint bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-mint dark:bg-stealth-panel">
+        <div className="rounded-xs border border-studio-line border-t-2 border-t-mint bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-mint dark:bg-stealth-panel">
           <div className="font-mono text-[11px] text-studio-muted dark:text-stealth-muted">
             PRESUPUESTO MEDIO
           </div>
