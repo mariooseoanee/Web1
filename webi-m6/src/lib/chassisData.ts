@@ -1,18 +1,125 @@
-import type {
-  BuildConfig,
-  BuildMetrics,
-  ComponentCatalogGroup,
-  ComponentOption,
-  CpuId,
-  FinishId,
-  FocusScore,
-  GpuId,
-  PowerStatus,
-  PrebuiltKit,
-  PsuId,
-  RamId,
-  StorageId,
-} from '@/types/chassis';
+export type ThemeMode = 'light' | 'dark';
+
+export type FinishId = 'silver' | 'orange' | 'matte-black';
+export type CpuId = 'r5-7600' | 'r7-9700x' | 'r9-9950x';
+export type GpuId = 'igpu' | 'rtx-4060' | 'rtx-4070-super' | 'rtx-4080-super';
+export type RamId = '16gb' | '32gb' | '64gb';
+export type StorageId = '500gb' | '1tb' | '4tb-dual';
+export type PsuId = '550w' | '750w' | '850w';
+
+export type ComponentCategory =
+  | 'finish'
+  | 'cpu'
+  | 'gpu'
+  | 'ram'
+  | 'storage'
+  | 'psu';
+
+export interface ComponentOption<T extends string = string> {
+  id: T;
+  code: string;
+  name: string;
+  spec: string;
+  price: number;
+  tdpWatts: number;
+  swatchHex?: string;
+  wattageCapacity?: number;
+}
+
+export interface BuildConfig {
+  finish: FinishId;
+  cpu: CpuId;
+  gpu: GpuId;
+  ram: RamId;
+  storage: StorageId;
+  psu: PsuId;
+}
+
+export type PowerStatus = 'optimal' | 'tight' | 'insufficient';
+
+export interface FocusScore {
+  label: string;
+  detail: string;
+  score: number;
+}
+
+export interface BuildMetrics {
+  totalPrice: number;
+  totalTdp: number;
+  psuCapacity: number;
+  powerStatus: PowerStatus;
+  estimatedNoiseDba: number;
+  profileTitle: string;
+  profileSummary: string;
+  focusScores: FocusScore[];
+  compatibilityNote: string | null;
+}
+
+export type KitCategory = 'estudio' | 'gaming' | 'creacion' | 'workstation';
+
+export interface KitBenchmark {
+  app: string;
+  metric: string;
+  value: string;
+}
+
+export interface PrebuiltKit {
+  id: string;
+  slug: string;
+  code: string;
+  name: string;
+  category: KitCategory;
+  role: string;
+  description: string;
+  deliveryHours: number;
+  highlights: string[];
+  benchmarks: KitBenchmark[];
+  config: BuildConfig;
+  recommended?: boolean;
+}
+
+export interface EnrichedKit extends PrebuiltKit {
+  metrics: BuildMetrics;
+}
+
+export type CommunitySort = 'mejores' | 'recientes' | 'precio-asc' | 'precio-desc';
+
+export interface WorkshopNote {
+  id: string;
+  author: string;
+  text: string;
+  createdAt: string;
+}
+
+export interface SavedBuild {
+  id: string;
+  name: string;
+  author: string;
+  ratingSum: number;
+  ratingCount: number;
+  averageRating: number;
+  config: BuildConfig;
+  metrics: BuildMetrics;
+  notes: WorkshopNote[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WorkshopSummary {
+  total: number;
+  totalVotes: number;
+  avgRating: number;
+  avgPrice: number;
+  topRatedName: string | null;
+}
+
+export interface ComponentCatalogGroup {
+  category: ComponentCategory;
+  stepNumber: string;
+  title: string;
+  subtitle: string;
+  options: ComponentOption[];
+}
 
 export const BASE_MOTHERBOARD_PRICE = 140; // Placa base B650M + ventiladores base
 export const BASE_SYSTEM_TDP = 40; // Placa base + periféricos internos + ventilación
@@ -660,4 +767,58 @@ export function getComponentCatalog(): ComponentCatalogGroup[] {
       options: PSU_OPTIONS,
     },
   ];
+}
+
+export type EquipoSortOrder = 'recomendado' | 'precio-asc' | 'precio-desc' | 'tdp-asc';
+
+const VALID_CATEGORIES = new Set<KitCategory>([
+  'estudio',
+  'gaming',
+  'creacion',
+  'workstation',
+]);
+
+export async function fetchEquipos(filters?: {
+  categoria?: string;
+  orden?: string;
+  simularError?: boolean;
+}): Promise<EnrichedKit[]> {
+  if (filters?.simularError) {
+    throw new Error(
+      'No se pudo conectar con el inventario del catálogo (error simulado para probar error.tsx).',
+    );
+  }
+
+  let items: EnrichedKit[] = PREBUILT_KITS.map((kit) => ({
+    ...kit,
+    metrics: calculateMetrics(kit.config),
+  }));
+
+  if (filters?.categoria && VALID_CATEGORIES.has(filters.categoria as KitCategory)) {
+    items = items.filter((kit) => kit.category === filters.categoria);
+  }
+
+  const orden = filters?.orden;
+  if (orden === 'precio-asc') {
+    items.sort((a, b) => a.metrics.totalPrice - b.metrics.totalPrice);
+  } else if (orden === 'precio-desc') {
+    items.sort((a, b) => b.metrics.totalPrice - a.metrics.totalPrice);
+  } else if (orden === 'tdp-asc') {
+    items.sort((a, b) => a.metrics.totalTdp - b.metrics.totalTdp);
+  } else {
+    items.sort((a, b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)));
+  }
+
+  return items;
+}
+
+export async function fetchEquipoBySlug(
+  slug: string,
+): Promise<EnrichedKit | null> {
+  const kit = getKitBySlug(slug);
+  if (!kit) return null;
+  return {
+    ...kit,
+    metrics: calculateMetrics(kit.config),
+  };
 }

@@ -2,7 +2,7 @@ import type {
   BuildConfig,
   ComponentCategory,
   PowerStatus,
-} from '@/types/chassis';
+} from '@/lib/chassisData';
 
 interface PcDiagramSvgCoreProps {
   config: BuildConfig;

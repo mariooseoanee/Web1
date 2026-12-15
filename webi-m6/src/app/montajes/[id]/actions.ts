@@ -1,8 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { workshopNoteSchema } from '@/lib/schemas';
-import { addWorkshopNote } from '@/lib/workshopStore';
+import { addWorkshopNote, workshopNoteSchema } from '@/lib/workshopStore';
 
 export interface NoteFormState {
   status: 'idle' | 'error' | 'success';

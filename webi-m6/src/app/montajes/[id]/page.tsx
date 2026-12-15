@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DownloadQuoteButton } from '@/components/DownloadQuoteButton';
+import {
+  DownloadQuoteButton,
+  StarRatingVoter,
+  WorkshopNoteForm,
+} from '@/components/ClientControls';
 import { PcDiagramSvgCore } from '@/components/PcDiagramSvgCore';
-import { StarRatingVoter } from '@/components/StarRatingVoter';
-import { WorkshopNoteForm } from '@/components/WorkshopNoteForm';
 import {
   BASE_MOTHERBOARD_PRICE,
   CPU_OPTIONS,
@@ -19,6 +21,13 @@ import {
 import { getSavedBuildById } from '@/lib/workshopStore';
 
 export const dynamic = 'force-dynamic';
+
+const FOCUS_BAR_ACCENTS = [
+  'bg-cobalt dark:bg-stealth-cobalt',
+  'bg-signal dark:bg-stealth-signal',
+  'bg-violet dark:bg-stealth-violet',
+  'bg-mint dark:bg-stealth-mint',
+] as const;
 
 export async function generateMetadata({
   params,
@@ -108,7 +117,7 @@ export default async function MontajeDetailPage({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div className="rounded-[2px] border border-studio-line bg-studio-panel dark:border-stealth-line dark:bg-stealth-panel lg:col-span-6">
           <div className="border-b border-studio-line px-4 py-2.5 font-mono text-xs text-studio-muted dark:border-stealth-line dark:text-stealth-muted">
             ESQUEMA DEL MONTAJE // {build.id.toUpperCase()}
@@ -144,6 +153,35 @@ export default async function MontajeDetailPage({
               </div>
             </div>
           </div>
+
+          <section className="border-t border-studio-line p-5 dark:border-stealth-line">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-studio-ink dark:text-stealth-ink">
+              Aptitud por carga de trabajo
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-studio-muted dark:text-stealth-muted">
+              {build.metrics.profileSummary}
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {build.metrics.focusScores.map((item, idx) => (
+                <div key={item.label}>
+                  <div className="flex items-baseline justify-between gap-2 font-mono text-xs">
+                    <span className="truncate text-studio-ink dark:text-stealth-ink">
+                      {item.label}
+                    </span>
+                    <span className="shrink-0 tabular-nums text-studio-muted dark:text-stealth-muted">
+                      {item.detail}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 w-full bg-studio-surface dark:bg-stealth-surface">
+                    <div
+                      className={`h-full ${FOCUS_BAR_ACCENTS[idx % FOCUS_BAR_ACCENTS.length]}`}
+                      style={{ width: `${item.score}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
 
         <div className="space-y-6 lg:col-span-6">

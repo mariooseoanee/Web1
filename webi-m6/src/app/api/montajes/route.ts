@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
-import { communitySortSchema, createBuildSchema } from '@/lib/schemas';
+import type { CommunitySort } from '@/lib/chassisData';
 import {
+  communitySortSchema,
+  createBuildSchema,
   createSavedBuild,
   getWorkshopSummary,
   listSavedBuilds,
 } from '@/lib/workshopStore';
-import type { CommunitySort } from '@/types/chassis';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

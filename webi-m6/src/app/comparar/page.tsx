@@ -12,9 +12,10 @@ import {
   calculateMetrics,
   findOption,
   formatEuro,
+  type BuildConfig,
+  type BuildMetrics,
 } from '@/lib/chassisData';
 import { listSavedBuilds } from '@/lib/workshopStore';
-import type { BuildConfig, BuildMetrics } from '@/types/chassis';
 
 export const dynamic = 'force-dynamic';
 

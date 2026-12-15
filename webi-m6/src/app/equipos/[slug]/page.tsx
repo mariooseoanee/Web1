@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DownloadQuoteButton } from '@/components/DownloadQuoteButton';
+import { DownloadQuoteButton } from '@/components/ClientControls';
 import { PcDiagramSvgCore } from '@/components/PcDiagramSvgCore';
 import {
   BASE_MOTHERBOARD_PRICE,
@@ -12,10 +12,10 @@ import {
   PSU_OPTIONS,
   RAM_OPTIONS,
   STORAGE_OPTIONS,
+  fetchEquipoBySlug,
   findOption,
   formatEuro,
 } from '@/lib/chassisData';
-import { fetchEquipoBySlug } from '@/lib/equiposService';
 
 export async function generateStaticParams() {
   return PREBUILT_KITS.map((kit) => ({ slug: kit.slug }));
@@ -108,7 +108,7 @@ export default async function EquipoDetailPage({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div className="rounded-[2px] border border-studio-line bg-studio-panel dark:border-stealth-line dark:bg-stealth-panel lg:col-span-6">
           <div className="border-b border-studio-line px-4 py-2.5 font-mono text-xs text-studio-muted dark:border-stealth-line dark:text-stealth-muted">
             ESQUEMA DE MONTAJE // {kit.code}
@@ -144,10 +144,8 @@ export default async function EquipoDetailPage({
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="space-y-6 lg:col-span-6">
-          <section className="rounded-[2px] border border-studio-line bg-studio-panel p-5 dark:border-stealth-line dark:bg-stealth-panel">
+          <section className="border-t border-studio-line p-5 dark:border-stealth-line">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-studio-ink dark:text-stealth-ink">
               Aptitud por carga de trabajo
             </h2>
@@ -182,7 +180,9 @@ export default async function EquipoDetailPage({
               })}
             </div>
           </section>
+        </div>
 
+        <div className="space-y-6 lg:col-span-6">
           <section className="rounded-[2px] border border-studio-line bg-studio-panel p-5 dark:border-stealth-line dark:bg-stealth-panel">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-studio-ink dark:text-stealth-ink">
               Pruebas de laboratorio

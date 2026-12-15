@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SavedBuildsControls } from '@/components/SavedBuildsControls';
+import { SavedBuildsControls } from '@/components/ClientControls';
 import { formatEuro } from '@/lib/chassisData';
 import { getWorkshopSummary, listSavedBuilds } from '@/lib/workshopStore';
 
@@ -38,7 +38,7 @@ export default async function MontajesListadoPage({
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xs border border-studio-line border-t-2 border-t-cobalt bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-cobalt dark:bg-stealth-panel">
+        <div className="rounded-[2px] border border-studio-line border-t-2 border-t-cobalt bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-cobalt dark:bg-stealth-panel">
           <div className="font-mono text-[11px] text-studio-muted dark:text-stealth-muted">
             MONTAJES PUBLICADOS
           </div>
@@ -46,7 +46,7 @@ export default async function MontajesListadoPage({
             {summary.total}
           </div>
         </div>
-        <div className="rounded-xs border border-studio-line border-t-2 border-t-signal bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-signal dark:bg-stealth-panel">
+        <div className="rounded-[2px] border border-studio-line border-t-2 border-t-signal bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-signal dark:bg-stealth-panel">
           <div className="font-mono text-[11px] text-studio-muted dark:text-stealth-muted">
             VOTOS TOTALES
           </div>
@@ -54,7 +54,7 @@ export default async function MontajesListadoPage({
             {summary.totalVotes}
           </div>
         </div>
-        <div className="rounded-xs border border-studio-line border-t-2 border-t-amber bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-amber dark:bg-stealth-panel">
+        <div className="rounded-[2px] border border-studio-line border-t-2 border-t-amber bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-amber dark:bg-stealth-panel">
           <div className="font-mono text-[11px] text-studio-muted dark:text-stealth-muted">
             MEDIA COMUNIDAD
           </div>
@@ -64,7 +64,7 @@ export default async function MontajesListadoPage({
               : '—'}
           </div>
         </div>
-        <div className="rounded-xs border border-studio-line border-t-2 border-t-mint bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-mint dark:bg-stealth-panel">
+        <div className="rounded-[2px] border border-studio-line border-t-2 border-t-mint bg-studio-panel p-4 dark:border-stealth-line dark:border-t-stealth-mint dark:bg-stealth-panel">
           <div className="font-mono text-[11px] text-studio-muted dark:text-stealth-muted">
             PRESUPUESTO MEDIO
           </div>

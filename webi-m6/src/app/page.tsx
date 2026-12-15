@@ -1,5 +1,5 @@
 import { ConfiguratorWorkbench } from '@/components/ConfiguratorWorkbench';
-import { ThermalBento } from '@/components/ThermalBento';
+import { ThermalBento } from '@/components/ServerComponents';
 import { parseConfigFromSearchParams } from '@/lib/chassisData';
 import { getSavedBuildById } from '@/lib/workshopStore';
 

@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { patchBuildSchema } from '@/lib/schemas';
 import {
   deleteSavedBuild,
   getSavedBuildById,
+  patchBuildSchema,
   rateSavedBuild,
   updateSavedBuild,
 } from '@/lib/workshopStore';

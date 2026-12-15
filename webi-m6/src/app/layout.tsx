@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { IBM_Plex_Mono, Space_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { Footer } from '@/components/Footer';
-import { Navbar } from '@/components/Navbar';
+import { Footer, Navbar } from '@/components/ServerComponents';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -24,9 +23,6 @@ export const metadata: Metadata = {
   },
   description:
     'Configurador y taller de ordenadores a medida con cálculo eléctrico en vivo, catálogo técnico y API REST en Next.js 16.',
-  icons: {
-    icon: '/favicon.svg',
-  },
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('chassis-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d)){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`;
